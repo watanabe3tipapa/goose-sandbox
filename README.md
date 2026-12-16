@@ -44,7 +44,7 @@ scripts/build.sh
 | 項目 | 状態 |
 |---|---|
 | Goose ETL / `StepMetrics` / `PipelineSnapshot` | 実装済み |
-| `metrics.json` の生成 | Goose v2026.4 で検証済み |
+| `metrics.json` の生成 | Goose v2026.6 で検証済み（macOS arm64 + Linux x64 コンテナ） |
 | スキーマ検証 | 実装済み（Node.js） |
 | ダッシュボードでの表示 | 反映済み（`main` の REAL MODE で表示） |
 | oh-my-mermaid CLI 連携 | 未実施（`.omm/` は手書き） |

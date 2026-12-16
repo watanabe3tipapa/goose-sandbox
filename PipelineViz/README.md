@@ -15,10 +15,10 @@
 |---|---|---|
 | Goose ETL（Extract → Transform → Load） | 実装済み | `PipelineViz/src/pipeline.goose` |
 | `StepMetrics` / `PipelineSnapshot` | 実装済み | `PipelineViz/src/metrics.goose` |
-| `metrics.json` の生成 | 検証済み | Goose v2026.4 / macOS arm64 で実行 |
+| `metrics.json` の生成 | 検証済み | Goose v2026.6（macOS arm64 / Linux x64 で実行） |
 | スキーマ検証 | 実装済み | `scripts/verify.sh`（Node.js） |
 | ダッシュボードでの表示 | 反映済み | `main` の LP「Goose で作ったもの」に生成元と結果を陳列し、`viewer/data/goose-metrics.json` を REAL MODE で表示（静的スナップショット） |
-| oh-my-mermaid CLI 連携 | 未実施 | CLI 未導入。`.omm/` は手書きで維持 |
+| oh-my-mermaid CLI 連携 | 未実施 | CLI 検証済み（生成は Claude Code 向け）。`.omm/` は手書きで維持 |
 
 「検証済み」は、このリポジトリのサンプル CSV に対して `scripts/build.sh` を実行し、`scripts/verify.sh` が成功したことを指します。Goose コンパイラはリポジトリに含めていません。
 
@@ -45,7 +45,7 @@ scripts/
 
 ## 必要なもの
 
-- [Goose](https://github.com/aardappel/goose/releases) v2026.4 以降（macOS arm64 で確認）
+- [Goose](https://github.com/aardappel/goose/releases) v2026.6（macOS arm64 と Linux x64 で確認）
 - Node.js 18 以降（`scripts/verify.sh` のみ）
 
 Goose は `PATH` に置くか、`GOOSE` 環境変数で指定します。
@@ -144,9 +144,9 @@ scripts/verify.sh PipelineViz/out/metrics.json
 
 ## oh-my-mermaid について
 
-`omm` CLI はこの環境に導入しておらず、`.omm/` をツールで再生成するかどうかは未確認です。上流の手順では `npm install -g oh-my-mermaid`、`omm setup`、`omm view` を使い、AI コーディングツール内の `/omm-scan` で `.omm/` を生成しますが、このリポジトリでは実行していません。
+`omm` CLI は実地検証済みです（`npm` の `oh-my-mermaid` 0.2.0 を一時導入し、コピーで確認）。`omm list` / `status` / `view` は `PipelineViz/.omm` を読み込んで動作します。一方 `omm validate` は、ビューア独自の classDef 名・色と `@error-handler` 参照への指摘（エラー1件・警告6件）を出します。`omm setup --list` の対応プラットフォームは Claude Code / Cursor / Codex / OpenClaw / Antigravity で、この環境の OpenCode は含まれないため、生成の `/omm-scan` は登録できません。
 
-現状は手書きの `config.yaml` と `data-pipeline/meta.yaml` を維持し、Goose 側は `metrics.json` の生成だけを担当します。`.omm/` の生成・更新をツールに任せるのは、CLI の入出力を実際に確認できてからにします。
+現状は手書きの `config.yaml` と `data-pipeline/meta.yaml` を維持し、Goose 側は `metrics.json` の生成だけを担当します。検証結果の詳細は `main` の `PipelineViz/README.md` の「oh-my-mermaid について」を参照してください。
 
 `meta.yaml` の `live_metrics_url` は `main` の `viewer/data/metrics.json` を指しています。Goose 生成のスナップショットは `main` の `viewer/data/goose-metrics.json` に置き、`pipelines[]` の `goose-etl` から参照します。
 
@@ -162,7 +162,10 @@ scripts/verify.sh PipelineViz/out/metrics.json
 - [x] Goose ソースを `main` へ同梱し、LP「Goose で作ったもの」に陳列する（`main` の `30f9d3a`）
 - [x] Google Colab 用ノートブックを `main` に追加する（`main` の `ee512ea`、Colab ランタイムでの実行は未確認）
 - [x] Colab VM の中身を点検する付録セルをノートブックに追加する（`main` の `9300a5b`、秘密情報を含みそうな環境変数はマスク）
-- [x] ノードエージェント試作を「できるがやってはいけない」枠組みで紹介し、Colab と自分の Docker / OrbStack VM の試し方を分ける（`main` の `91559ba` / `18e0052`、Docker amd64 エミュレーション経由は未検証）
+- [x] ノードエージェント試作を「できるがやってはいけない」枠組みで紹介し、Colab と自分の Docker / OrbStack VM の試し方を分ける（`main` の `91559ba` / `18e0052`）
+- [x] Goose v2026.6 で再検証し、スナップショットを再生成する（`main` の `06ac327`、macOS arm64 + Linux x64 コンテナで確認）
+- [x] ノートブック全セルをクリーンな Linux x64 環境で実行検証する（`main` の `06ac327`。検証で見つかった `gcc` / `nodejs` 追加の不足を修正済み。Colab ランタイム自体での実行のみ未実施）
+- [x] oh-my-mermaid CLI を実地検証する（`omm list/status/validate/view` は動作、生成の `/omm-scan` は Claude Code 向けでこの環境では使えないため手書き `.omm/` を維持）
 
 ## ドキュメント
 

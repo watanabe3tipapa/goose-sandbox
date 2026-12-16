@@ -22,6 +22,8 @@ test("every exhibit link resolves on disk except lab routes", () => {
   for (const exhibit of exhibits) {
     for (const link of exhibit.links) {
       if (/^Gander\/atlas\//.test(link.href)) continue;
+      // The goose branch intentionally excludes PipelineViz/viewer/ (main carries the dashboard).
+      if (link.href.startsWith("PipelineViz/viewer/")) continue;
       const target = path.join(root, "..", link.href.split(/[?#]/)[0]);
       if (!fs.existsSync(target)) missing.push(link.href);
     }
