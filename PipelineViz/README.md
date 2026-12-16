@@ -148,6 +148,29 @@ Colab 向けノートブック [`PipelineViz/colab/goose-etl.ipynb`](colab/goose
 - ノートブック末尾の付録セルで、Colab VM の中身（OS・CPU・メモリ・ディスク・GPU・ツールチェーン・主要パッケージ・ファイルシステム・プロセス・環境変数）を点検できます。環境変数の秘密情報を含みそうなキーはマスクされますが、ホスト名や公開 IP などはセッションを特定しうるため、結果を共有する場合は確認してください。
 - **「できる」けれども「やってはいけないこと」**: 技術的には、1つの VM を点検し、Goose を実行し、共有可能な報告 JSON を出す「ノードエージェント」の試作ができます（`PipelineViz/colab/node_agent.py`、ノートブック第7節）。しかし Colab の無料ランタイムを分散コンピューティング・ワーカー、Web サービス、SSH 常駐サーバーとして運用することは公式 FAQ で禁止されています（https://research.google.com/colaboratory/faq.html）。本ノートは対話セッション内の試作・点検として紹介するもので、実働の Edge Platform では同じエージェントを自前で管理する VM で動かす設計にします。
 
+試し方は2つに分けて考えます。
+
+| | Colab の場合 | 自分の Docker / OrbStack VM の場合 |
+|---|---|---|
+| 位置づけ | 対話セッション内の試作・点検。上から実行するだけで体験できる | 自前で管理する環境での試行。常駐・再実行・ファイル保持ができる |
+| 実行物 | ノートブックのセル群 | 同じ `PipelineViz/colab/node_agent.py` |
+| 注意 | 無料 VM は揮発性。分散ワーカー／Webサービス運用は規約で禁止 | Colab の規約は関係しない。レポート内容の確認は引き続き必要 |
+
+自分の環境では、Docker で次のように実行します（リポジトリのルートで実行）。
+
+```sh
+docker run --rm -it -v "$PWD":/work -w /work --platform linux/amd64 ubuntu:24.04 bash -lc '
+  apt-get update -qq && apt-get install -y -qq python3 git libc6-dev ca-certificates curl
+  curl -fsSL -O https://github.com/aardappel/goose/releases/download/v2026.4/goose-v2026.4-linux-x64.tar.gz
+  tar xzf goose-v2026.4-linux-x64.tar.gz
+  python3 PipelineViz/colab/node_agent.py --goose "$PWD/goose-v2026.4-linux-x64/goose" --name my-node-1
+'
+```
+
+OrbStack の Linux VM を使う場合は `orb create ubuntu:24.04 my-node` で VM を作り、その中でクローンして同じ手順を実行します。
+
+**アーキテクチャの注意**: Goose の Linux 配布物は x64 です。Apple Silicon 上の OrbStack の Linux は既定で arm64 のため、そのままでは実行できません（`uname -m` で確認）。Docker では `--platform linux/amd64` のエミュレーション経由にするか、ホスト macOS で `macos-arm64` 版 Goose を使って `node_agent.py` を直接実行してください。ホスト macOS + macos-arm64 版でのエージェント実行は検証済みです。Docker の amd64 エミュレーション経由の実行はこの環境では未完了のため未検証です。
+
 ### 自分のデータに差し替える
 
 表示設定は `PipelineViz/.omm/data-pipeline/meta.yaml`、スナップショットは `PipelineViz/viewer/data/*.json` にあります。ビューアは起動時に `meta.yaml` を読み、`pipelines[]` の `metrics_url` を解決して JSON を取得します。取得に失敗した場合は `viewer/index.html` 内の `FALLBACK_SNAPSHOT`（ETL 本流の埋め込みサンプル）が使われます。
