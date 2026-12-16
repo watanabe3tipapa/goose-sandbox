@@ -4,7 +4,7 @@
  * A small cache-first shell so the editor can reopen offline. Document data is
  * never cached here: it lives in localStorage and stays on the device.
  */
-const CACHE = "goose-editor-v5";
+const CACHE = "goose-editor-v6";
 const SHELL = [
   "./",
   "./index.html",
