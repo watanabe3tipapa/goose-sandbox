@@ -473,11 +473,7 @@ footer.site a { color: var(--fg); text-decoration: underline; text-decoration-th
       <div>
         <span class="eyebrow">launchd persistence map · macOS</span>
         <h1>Boot<br><span>print</span></h1>
-        <p class="lead">
-          Mac の起動時に<strong>何が動き、どこに常駐しているのか</strong>。
-          launchd ジョブを 4 つのレーンに並べ、トリガー・署名・前回との差分・
-          24 時間スケジュールを 1 枚で読む静的ビューアです。
-        </p>
+        <p class="lead">Mac の起動時に<strong>何が動き、どこに常駐しているのか</strong>。 launchd ジョブを 4 つのレーンに並べ、トリガー・署名・前回との差分・ 24 時間スケジュールを 1 枚で読む静的ビューアです。</p>
         <div class="cta">
           <a class="btn primary" href="viewer/">デモを開く</a>
           <a class="btn" href="README.md">仕組みを読む</a>
@@ -595,16 +591,8 @@ footer.site a { color: var(--fg); text-decoration: underline; text-decoration-th
         <span class="kicker">WHY</span>
         <h2 id="why-heading">起動と常駐は、見えない背景に集まる。</h2>
       </div>
-      <p>
-        Mac の常駐プロセスは <code>LaunchDaemons</code> と <code>LaunchAgents</code> に分かれ、
-        system / global / GUI / user のドメインで動きます。ラベルだけの一覧では、
-        <strong>どこに置かれ、何をきっかけに動き、誰が署名したのか</strong>が別々の場所に散らばります。
-      </p>
-      <p>
-        Bootprint は launchd の plist と <code>launchctl</code> の実行状態を JSON に正規化し、
-        ブラウザで 4 つのレーンに描き直します。検知エンジンではなく、
-        <strong>読む順番を組み立てるための地図</strong>です。
-      </p>
+      <p>Mac の常駐プロセスは <code>LaunchDaemons</code> と <code>LaunchAgents</code> に分かれ、 system / global / GUI / user のドメインで動きます。ラベルだけの一覧では、 <strong>どこに置かれ、何をきっかけに動き、誰が署名したのか</strong>が別々の場所に散らばります。</p>
+      <p>Bootprint は launchd の plist と <code>launchctl</code> の実行状態を JSON に正規化し、 ブラウザで 4 つのレーンに描き直します。検知エンジンではなく、 <strong>読む順番を組み立てるための地図</strong>です。</p>
     </section>
 
     <section class="section" aria-labelledby="how-heading">
@@ -612,11 +600,7 @@ footer.site a { color: var(--fg); text-decoration: underline; text-decoration-th
         <span class="kicker">HOW IT WORKS</span>
         <h2 id="how-heading">収集・正規化・可視化を、静的な仕組みで。</h2>
       </div>
-      <p>
-        ネイティブアプリや常駐エージェントは作りません。macOS 標準の <code>plutil</code> /
-        <code>launchctl</code> / <code>codesign</code> でスナップショットを取得し、
-        JSON にまとめてブラウザへ渡します。サーバーもデータベースもビルド手順も不要です。
-      </p>
+      <p>ネイティブアプリや常駐エージェントは作りません。macOS 標準の <code>plutil</code> / <code>launchctl</code> / <code>codesign</code> でスナップショットを取得し、 JSON にまとめてブラウザへ渡します。サーバーもデータベースもビルド手順も不要です。</p>
       <div class="steps">
         <article class="step">
           <span class="step-no">01 / COLLECT</span>
@@ -680,10 +664,7 @@ footer.site a { color: var(--fg); text-decoration: underline; text-decoration-th
         <span class="kicker">STATUS MODEL</span>
         <h2 id="status-heading">4 つの状態と、その決め方。</h2>
       </div>
-      <p>
-        分類はブラウザ側の純粋関数で行い、スナップショットには生の事実だけを持たせます。
-        判定順は「未署名・危険パス → 警告条件 → システム領域 → 健全」。
-      </p>
+      <p>分類はブラウザ側の純粋関数で行い、スナップショットには生の事実だけを持たせます。 判定順は「未署名・危険パス → 警告条件 → システム領域 → 健全」。</p>
       <table class="status-table">
         <thead>
           <tr><th>状態</th><th>条件の例</th><th>表示</th></tr>
@@ -719,11 +700,7 @@ footer.site a { color: var(--fg); text-decoration: underline; text-decoration-th
         <span class="kicker">DEMO</span>
         <h2 id="demo-heading">公開デモは、40 件の合成ジョブ。</h2>
       </div>
-      <p>
-        実在の macOS ジョブを模しつつ、危険な組み合わせと差分が一目で分かるように構成しています。
-        未署名で書き込み可能領域から動く <code>com.example.helper</code>、
-        アドホック署名の <code>homebrew.mxcl.ollama</code>、前回から消えた <code>com.example.legacy</code> など。
-      </p>
+      <p>実在の macOS ジョブを模しつつ、危険な組み合わせと差分が一目で分かるように構成しています。 未署名で書き込み可能領域から動く <code>com.example.helper</code>、 アドホック署名の <code>homebrew.mxcl.ollama</code>、前回から消えた <code>com.example.legacy</code> など。</p>
       <div class="demo-grid">
         <div class="demo-stat error"><b>3</b><span>Error</span></div>
         <div class="demo-stat warning"><b>6</b><span>Warning</span></div>
@@ -769,10 +746,7 @@ python3 -m http.server 8000
 ...viewer/?<span class="a">unsigned</span>=1</code></pre>
         </div>
       </div>
-      <p class="notes">
-        コレクタは読み取り専用です。ジョブの load / unload / enable / disable / 削除は行いません。
-        環境変数はスナップショットに含めず、トークン様の引数は <code>[REDACTED]</code> に置き換えます。
-      </p>
+      <p class="notes">コレクタは読み取り専用です。ジョブの load / unload / enable / disable / 削除は行いません。 環境変数はスナップショットに含めず、トークン様の引数は <code>[REDACTED]</code> に置き換えます。</p>
     </section>
 
     <section class="section" aria-labelledby="limits-heading">

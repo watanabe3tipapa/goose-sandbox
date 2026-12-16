@@ -327,9 +327,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 
   <div class="hero">
     <h1 class="hero-title">Pipeline Viz</h1>
-    <p class="hero-subtitle">
-      データ処理工程を、<strong>生きた設計図</strong>に。同梱の Goose 実装が出力したメトリクスと oh-my-mermaid の Perspective 構造を接合し、パイプラインの流れ・健康状態・ボトルネックを一枚で把握するダッシュボード試作です。
-    </p>
+    <p class="hero-subtitle">データ処理工程を、<strong>生きた設計図</strong>に。同梱の Goose 実装が出力したメトリクスと oh-my-mermaid の Perspective 構造を接合し、パイプラインの流れ・健康状態・ボトルネックを一枚で把握するダッシュボード試作です。</p>
     <div class="hero-cta">
       <a class="btn" href="viewer/">ダッシュボードを開く</a>
       <a class="btn btn-ghost" href="#goose-implementation">Goose 実装を見る</a>
@@ -353,12 +351,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 
     <section id="purpose" aria-labelledby="purpose-heading">
       <h2 id="purpose-heading">このツールは何のためにあるのか</h2>
-      <p class="intro">
-        データ処理パイプラインは、ステップが増えるほど「いま何が起きているか」を把握するコストが急増します。ログを追い、メトリクスを突き合わせ、どのステップが遅いのか、どこでレコードが落ちているのかを推測する。Pipeline Viz は、その確認作業を図の上に引き寄せます。
-      </p>
-      <p class="intro">
-        Goose の低オーバーヘッドな計測と oh-my-mermaid のダイアグラム構造を組み合わせ、<strong>「構造」と「状態」を同じ枠組みで管理する</strong>のが本試作の狙いです。図は静的なドキュメントではなく、Goose 実装で生成したメトリクス・スナップショットを反映するビューとして公開しています。
-      </p>
+      <p class="intro">データ処理パイプラインは、ステップが増えるほど「いま何が起きているか」を把握するコストが急増します。ログを追い、メトリクスを突き合わせ、どのステップが遅いのか、どこでレコードが落ちているのかを推測する。Pipeline Viz は、その確認作業を図の上に引き寄せます。</p>
+      <p class="intro">Goose の低オーバーヘッドな計測と oh-my-mermaid のダイアグラム構造を組み合わせ、<strong>「構造」と「状態」を同じ枠組みで管理する</strong>のが本試作の狙いです。図は静的なドキュメントではなく、Goose 実装で生成したメトリクス・スナップショットを反映するビューとして公開しています。</p>
 
       <div class="cards">
         <article class="card">
@@ -451,13 +445,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 
     <section id="goose-implementation" aria-labelledby="goose-implementation-heading">
       <h2 id="goose-implementation-heading">Goose で作ったもの</h2>
-      <p class="intro">
-        ダッシュボードの既定パイプライン <code>goose-etl</code> は、同梱の Goose 実装
-        <code>src/</code> を Goose v2026.4 で実行して生成したスナップショットです。
-        生成元コード、入力、生成結果をここに陳列します。公開サイト自体は静的配信で、
-        Goose プロセスをライブ実行するわけではありません。再生成すると件数・隔離・エラーは
-        再現し、<code>timestamp</code> と処理時間だけが変わります。
-      </p>
+      <p class="intro">ダッシュボードの既定パイプライン <code>goose-etl</code> は、同梱の Goose 実装 <code>src/</code> を Goose v2026.4 で実行して生成したスナップショットです。 生成元コード、入力、生成結果をここに陳列します。公開サイト自体は静的配信で、 Goose プロセスをライブ実行するわけではありません。再生成すると件数・隔離・エラーは 再現し、<code>timestamp</code> と処理時間だけが変わります。</p>
 
       <h3 style="margin-top:22px;">どんなふうに Goose を用いるのか — 入力から表示まで</h3>
       <pre><code>CSV ──goose run──▶ Goose ETL（済むのは生成まで）
@@ -548,17 +536,9 @@ errors: row has fewer than three fields ×1 / amount is not a number ×1 / amoun
       <pre><code>GOOSE=/path/to/goose scripts/build.sh PipelineViz/viewer/data/goose-metrics.json
 # Goose コンパイラが PATH にある場合は GOOSE=/path/to/goose を省略します</code></pre>
       <p class="intro">
-        <a href="viewer/?pipeline=goose-etl">REAL MODE でダッシュボードを開く</a> /
-        <a href="../scripts/build.sh">scripts/build.sh</a> /
-        <a href="../scripts/verify.sh">scripts/verify.sh</a>
+        <a href="viewer/?pipeline=goose-etl">REAL MODE でダッシュボードを開く</a> / <a href="../scripts/build.sh">scripts/build.sh</a> / <a href="../scripts/verify.sh">scripts/verify.sh</a>
       </p>
-      <p class="intro">
-        Google Colab でも同じ流れを試します:
-        <a href="https://colab.research.google.com/github/watanabe3tipapa/goose-sandbox/blob/main/PipelineViz/colab/goose-etl.ipynb">Open in Colab</a> /
-        <a href="colab/goose-etl.ipynb">goose-etl.ipynb</a>。
-        Goose は検証済みの v2026.4（Linux x64）に固定し、環境チェックとヘッダー確認のセルを含みます。末尾の付録では、Colab VM の中身（OS・CPU・GPU・ツールチェーン・環境変数など）を点検します。技術的には1つの VM をエッジノードとして点検・実行・報告するところまで行えますが、Colab の無料ランタイムを分散ワーカーや Web サービスとして運用することは規約が禁じているため、これは「できる」けれども「やってはいけないこと」として紹介します（本ノートは対話セッション内の試作、実働は自前の VM を想定）。
-        自分の環境で試す場合は Colab の代わりに Docker / OrbStack VM で同じ <code>node_agent.py</code> を実行します（手順はノートと README）。Apple Silicon の OrbStack では Linux が arm64 既定のため、Goose の linux-x64 には amd64 エミュレーションかホスト macOS 版 Goose を使います。
-      </p>
+      <p class="intro">Google Colab でも同じ流れを試します: <a href="https://colab.research.google.com/github/watanabe3tipapa/goose-sandbox/blob/main/PipelineViz/colab/goose-etl.ipynb">Open in Colab</a> / <a href="colab/goose-etl.ipynb">goose-etl.ipynb</a>。 Goose は検証済みの v2026.4（Linux x64）に固定し、環境チェックとヘッダー確認のセルを含みます。末尾の付録では、Colab VM の中身（OS・CPU・GPU・ツールチェーン・環境変数など）を点検します。技術的には1つの VM をエッジノードとして点検・実行・報告するところまで行えますが、Colab の無料ランタイムを分散ワーカーや Web サービスとして運用することは規約が禁じているため、これは「できる」けれども「やってはいけないこと」として紹介します（本ノートは対話セッション内の試作、実働は自前の VM を想定）。 自分の環境で試す場合は Colab の代わりに Docker / OrbStack VM で同じ <code>node_agent.py</code> を実行します（手順はノートと README）。Apple Silicon の OrbStack では Linux が arm64 既定のため、Goose の linux-x64 には amd64 エミュレーションかホスト macOS 版 Goose を使います。</p>
     </section>
 
     <section id="features" aria-labelledby="features-heading">
@@ -749,8 +729,7 @@ GOOSE=/path/to/goose scripts/build.sh PipelineViz/viewer/data/goose-metrics.json
   </main>
 
   <footer>
-    <a href="../">goose-sandbox</a> / pipeline-viz · Goose × oh-my-mermaid · 2026
-  </footer>
+    <a href="../">goose-sandbox</a> / pipeline-viz · Goose × oh-my-mermaid · 2026</footer>
 
 </div>
 
