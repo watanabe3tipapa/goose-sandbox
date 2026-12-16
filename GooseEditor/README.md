@@ -2,10 +2,10 @@
 
 **思考を、すぐ形にする。リッチテキストと Markdown を往復するローカルファースト・エディタ。**
 
-Goose Editor は、リッチテキストで書きながら Markdown ソースをその場で確認する、ブラウザだけで動く軽量エディタです。エディタは文書を端末内の `localStorage` に自動保存し、PWA としてインストールすればオフラインでも開きます。サーバーもアカウントもビルド工程もありません。
+Goose Editor は、リッチテキストで書きながら Markdown ソースをその場で確認する、ブラウザだけで動く軽量エディタです。エディタは文書を端末内の `localStorage` に自動保存し、PWA としてインストールすればオフラインでも開きます。サーバーもアカウントもビルド工程もありません。現在の版は v0.1.0 です（タグ `goose-editor-v0.1.0`）。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../LICENSE)
-[![Version](https://img.shields.io/badge/version-v0.1.0-57e8ff.svg)](https://github.com/watanabe3tipapa/goose-sandbox)
+[![Version](https://img.shields.io/badge/version-v0.1.0-57e8ff.svg)](https://github.com/watanabe3tipapa/goose-sandbox/releases/tag/goose-editor-v0.1.0)
 [![PWA](https://img.shields.io/badge/PWA-offline%20ready-57e8ff.svg)](https://watanabe3tipapa.github.io/goose-sandbox/GooseEditor/editor/)
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-site-57e8ff.svg)](https://watanabe3tipapa.github.io/goose-sandbox/GooseEditor/)
 [![GitHub issues](https://img.shields.io/github/issues/watanabe3tipapa/goose-sandbox.svg)](https://github.com/watanabe3tipapa/goose-sandbox/issues)
