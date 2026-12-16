@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>Goose Editor — 思考を、すぐ形にするローカルファースト・エディタ</title>
-<meta name="description" content="リッチテキストと Markdown を往復しながら、文章を端末内に保存できるローカルファーストの軽量エディタ。PWA 対応でオフラインでも開けます。">
+<meta name="description" content="リッチテキストと Markdown を往復しながら、文章を端末内に保存するローカルファーストの軽量エディタ。PWA 対応でオフラインでも開きます。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Goose Editor — 思考を、すぐ形にする">
 <meta property="og:description" content="リッチテキストと Markdown を往復。書いた内容は端末内に自動保存。PWA でオフライン編集。">
@@ -561,8 +561,8 @@ td code { border: 0; background: var(--bg-deep); font-size: 0.8em; white-space: 
         <span class="kicker">Project 06 · Local-first workspace</span>
         <h1 id="hero-title">Goose Editor<span>思考を、すぐ形にする。</span></h1>
         <p class="lead">
-          リッチテキストで書き、Markdown ソースをその場で確認する。書いた内容は端末内に自動保存され、
-          PWA としてインストールすればオフラインでも開けます。サーバーへ送らない、軽量な編集環境です。
+          リッチテキストで書き、Markdown ソースをその場で確認する。書いた内容をエディタは端末内に自動保存し、
+          PWA としてインストールすればオフラインでも開きます。サーバーへ送らない、軽量な編集環境です。
         </p>
         <div class="hero-actions">
           <a class="btn" href="editor/">エディタを開く →</a>
@@ -593,7 +593,7 @@ td code { border: 0; background: var(--bg-deep); font-size: 0.8em; white-space: 
       <div class="section-head">
         <span class="no">00 / WORKSPACE</span>
         <h2 id="workspace-title">実際の画面</h2>
-        <p>左に文書一覧、中央にリッチ編集、下部に Markdown の Source Preview。ひとつの文書を、二つの面から編集できます。</p>
+        <p>左に文書一覧、中央にリッチ編集、下部に Markdown の Source Preview。ひとつの文書を、二つの面から編集します。</p>
       </div>
       <figure class="shot">
         <img src="assets/editor-preview.webp" alt="Goose Editor の画面。左に文書一覧、中央にリッチ編集、下部に Markdown の Source Preview が並ぶ。" width="1440" height="952" loading="lazy">
@@ -605,7 +605,7 @@ td code { border: 0; background: var(--bg-deep); font-size: 0.8em; white-space: 
       <div class="section-head">
         <span class="no">01 / FEATURES</span>
         <h2 id="features-title">ひとつの文書を、二つの面から。</h2>
-        <p>リッチ編集と Markdown ソースは同じドキュメントモデルを共有します。どちらで書いても、もう一方へ即時に反映されます。</p>
+        <p>リッチ編集と Markdown ソースは同じドキュメントモデルを共有します。どちらで書いてもエディタはもう一方へ即時に反映します。</p>
       </div>
       <div class="grid">
         <article class="card">
@@ -616,17 +616,17 @@ td code { border: 0; background: var(--bg-deep); font-size: 0.8em; white-space: 
         <article class="card">
           <span class="ico">VIEW / 02</span>
           <h3>Source Preview</h3>
-          <p>編集面の下に Markdown ソースを常時表示。Source モードでは逆に、描画結果をプレビューとして確認できます。</p>
+          <p>編集面の下に Markdown ソースを常時表示します。Source モードでは逆に、描画結果をプレビューとして確認します。</p>
         </article>
         <article class="card">
           <span class="ico">SAVE / 03</span>
           <h3>自動保存と明示保存</h3>
-          <p>入力が止まって約 1.2 秒で localStorage へ保存。<kbd>⌘/Ctrl</kbd> + <kbd>S</kbd> で即時保存もできます。外部送信はありません。</p>
+          <p>入力が止まって約 1.2 秒でエディタは localStorage へ保存します。<kbd>⌘/Ctrl</kbd> + <kbd>S</kbd> で即時保存します。外部送信はありません。</p>
         </article>
         <article class="card">
           <span class="ico">FIND / 04</span>
           <h3>検索・置換</h3>
-          <p>大文字小文字、正規表現、全角半角の正規化に対応。ヒット箇所はソース上でハイライトされます。</p>
+          <p>大文字小文字、正規表現、全角半角の正規化に対応します。検索機能はヒット箇所をソース上でハイライトします。</p>
         </article>
         <article class="card">
           <span class="ico">EXPORT / 05</span>
@@ -641,12 +641,12 @@ td code { border: 0; background: var(--bg-deep); font-size: 0.8em; white-space: 
         <article class="card">
           <span class="ico">THEME / 07</span>
           <h3>Dark / Light / Sepia</h3>
-          <p>作業環境に合わせて 3 つの配色を切り替え。文字サイズも 12〜22px の範囲で調整できます。</p>
+          <p>作業環境に合わせて 3 つの配色を切り替えます。文字サイズも 12〜22px の範囲で調整します。</p>
         </article>
         <article class="card">
           <span class="ico">DOCS / 08</span>
           <h3>複数文書とドラッグ＆ドロップ</h3>
-          <p>左の一覧で文書を切り替え、ダブルクリックで名前を変更。Markdown ファイルを画面へドロップして開けます。</p>
+          <p>左の一覧で文書を切り替え、ダブルクリックで名前を変更します。Markdown ファイルを画面へドロップして開きます。</p>
         </article>
         <article class="card">
           <span class="ico">CORE / 09</span>
@@ -660,7 +660,7 @@ td code { border: 0; background: var(--bg-deep); font-size: 0.8em; white-space: 
       <div class="section-head">
         <span class="no">02 / PIPELINE</span>
         <h2 id="flow-title">編集から書き出しまで、端末内で完結。</h2>
-        <p>入力はどちらの面からでも同じモデルへ流れ、保存と書き出しはローカルで処理されます。</p>
+        <p>入力はどちらの面からでも同じモデルへ流れ、エディタは保存と書き出しをローカルで処理します。</p>
       </div>
       <div class="flow">
         <div class="step">
@@ -715,7 +715,7 @@ td code { border: 0; background: var(--bg-deep); font-size: 0.8em; white-space: 
       <div class="section-head">
         <span class="no">04 / START</span>
         <h2 id="start-title">開き方</h2>
-        <p>公開版はそのまま利用できます。ローカルで確認する場合は静的サーバー経由で開いてください（Service Worker の登録に必要です）。</p>
+        <p>公開版はそのまま利用します。ローカルで確認する場合は静的サーバー経由で開いてください（Service Worker を登録します）。</p>
       </div>
       <div class="callout">
         <span class="mark">›_</span>

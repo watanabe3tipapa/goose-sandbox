@@ -2,7 +2,7 @@
 
 **31 本を、読む順に。**
 
-Goose 公式サンプル 31 本を、カテゴリ・難易度・必要な環境で辿り、解説とソースコードを 1 画面で読むための静的サイトです。ビルド不要で、GitHub Pages にそのまま公開できます。
+Goose 公式サンプル 31 本を、カテゴリ・難易度・必要な環境で辿り、解説とソースコードを 1 画面で読むための静的サイトです。ビルド不要で、GitHub Pages へそのまま公開します。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../LICENSE)
 [![Samples: Apache--2.0](https://img.shields.io/badge/samples-Apache--2.0-blue.svg)](LICENSE-APACHE-2.0.txt)
@@ -146,7 +146,7 @@ python3 -m http.server 8000
 
 ## テスト
 
-データ層（カタログ検証・検索・絞り込み・URL）とハイライトは、Node.js の組み込みテストランナーで確認できます。
+データ層（カタログ検証・検索・絞り込み・URL）とハイライトは、Node.js の組み込みテストランナーで確認します。
 
 ```sh
 node --test GooseSamples/explorer/lib/catalog.test.js GooseSamples/explorer/lib/highlight.test.js
@@ -179,7 +179,7 @@ GooseSamples/
 - サンプルの実行環境は提供しません（WASM 実行・ビルドは未対応）
 - ハイライトは簡易的なもので、Goose のパーサーではありません
 - コード内の全文検索は未実装です（検索対象はメタデータと解説）
-- 読了状態はブラウザの `localStorage` にのみ保存されます
+- 読了状態はブラウザの `localStorage` にのみ保存します
 - 複数端末での進捗同期はありません
 
 ## ライセンスと帰属

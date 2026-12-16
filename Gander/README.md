@@ -1,7 +1,7 @@
 # Gander — 実験展示を、仕組みで読み解くアトラス
 
 **goose-sandbox の 7 つの展示を、問い・パイプライン・仕組みで横断して読む。**
-Gander はプロジェクト 07 の入口であり、展示同士を比べるためのアトラスです。07 自身は、秘密検出の 7 段階を試せる **KeyLint Lab** としてアトラスに内包されています。Goose 言語そのものを読む **Goose Language Corner** も併設しています。
+Gander はプロジェクト 07 の入口であり、展示同士を比べるためのアトラスです。07 自身は、秘密検出の 7 段階を試す **KeyLint Lab** をアトラスに内包します。Goose 言語そのものを読む **Goose Language Corner** も併設します。
 
 - LP: [`index.html`](index.html)
 - Atlas: [`atlas/index.html`](atlas/index.html)
@@ -31,7 +31,7 @@ Gander は、個別の成果物を並べるだけの一覧ではありません�
 | 04 | Mobile Safety Kit | この端末は、何を外に見せ、何を守れているのか。 |
 | 05 | Bootprint | この Mac は、起動時に何を、どこから動かしているのか。 |
 | 06 | Goose Editor | 書いたものを、外部に預けずに持ち続けられるか。 |
-| 07 | KeyLint Lab | 秘密情報は、どの段階で「危ない」と判定されるのか。 |
+| 07 | KeyLint Lab | 秘密情報は、どの段階で「危ない」と判定するのか。 |
 
 ### 7 つの仕組み
 
@@ -226,7 +226,7 @@ python3 -m http.server 8000
 - 展示詳細: `http://localhost:8000/Gander/atlas/exhibit.html?id=pipeline-viz`
 - 仕組み詳細: `http://localhost:8000/Gander/atlas/mechanism.html?id=baseline-diff`
 
-`file://` で開くと JSON の fetch が制限されるため、Atlas・Lab・Goose コーナーはローカルサーバー経由で開いてください。LP の静的なカードは `file://` でも読めます。
+ブラウザは `file://` で開くと JSON の fetch を制限するため、Atlas・Lab・Goose コーナーはローカルサーバー経由で開いてください。LP の静的なカードは `file://` でも読みます。
 
 ---
 

@@ -523,7 +523,7 @@ footer.doc a { color: var(--muted); }
         <span>sentinel-mbp · launchd</span>
         <span class="spacer">persistence map</span>
       </div>
-      <svg viewBox="0 0 600 336" role="img" aria-label="4つのレーンに launchd ジョブが並び、未署名のジョブが赤く強調された永続化マップ。">
+      <svg viewBox="0 0 600 336" role="img" aria-label="4つのレーンに launchd ジョブが並び、未署名のジョブを赤く強調する永続化マップ。">
         <defs>
           <pattern id="bpGrid" width="20" height="20" patternUnits="userSpaceOnUse">
             <path d="M20 0H0V20" fill="none" stroke="#38bdf8" stroke-opacity="0.07" stroke-width="1"/>
@@ -822,7 +822,7 @@ footer.doc a { color: var(--muted); }
             <tr><td><code>scope</code></td><td>string</td><td><code>daemon</code>（ログイン不要） / <code>agent</code>（ユーザーセッション）</td></tr>
             <tr><td><code>program</code></td><td>string</td><td><code>Program</code>、<code>ProgramArguments[0]</code>、<code>BundleProgram</code> から解決</td></tr>
             <tr><td><code>triggers</code></td><td>object</td><td>起動・常駐・定期・監視の条件を正規化して格納</td></tr>
-            <tr><td><code>loaded</code> / <code>pid</code></td><td>bool / int</td><td>現在ロードされているか、実行中なら PID</td></tr>
+            <tr><td><code>loaded</code> / <code>pid</code></td><td>bool / int</td><td>現在ロード中か、実行中なら PID</td></tr>
             <tr><td><code>last_exit_status</code></td><td>int / null</td><td>最後の終了コード。取得できなければ <code>null</code></td></tr>
             <tr><td><code>signed</code> / <code>adhoc</code></td><td>bool / null</td><td>署名済みか、アドホック署名か。未確認は <code>null</code></td></tr>
           </tbody>
@@ -888,7 +888,7 @@ footer.doc a { color: var(--muted); }
 
       <div class="note warn">
         <strong>マスクの限界:</strong>
-        引数や環境変数に含まれる秘密情報を完全に検出することはできません。実スナップショットを公開しない運用を前提にし、
+        引数や環境変数に含む秘密情報を完全に検出する保証はしません。実スナップショットを公開しない運用を前提にし、
         コレクタはローカル保存を既定にします。
       </div>
     </section>
@@ -1220,7 +1220,7 @@ footer.doc a { color: var(--muted); }
       <p>
         Bootprint は、macOS の起動と常駐を「見えない背景」から「読める地図」へ変える試作です。
         Process Sentinel が現在を見るのに対して、Bootprint は<strong>これから動くもの</strong>を見ます。
-        事実を JSON に分離し、ブラウザで状態と差分を計算する構成は、そのまま小さく始められます。
+        事実を JSON に分離し、ブラウザで状態と差分を計算する構成を、そのまま小さく始めます。
       </p>
       <div class="note">
         <strong>次の一歩:</strong>

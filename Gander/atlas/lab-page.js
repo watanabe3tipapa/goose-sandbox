@@ -81,7 +81,7 @@
       setBadge($("finding-provider"), "tag", "—");
       const allowlisted = result.stages.some((stage) => stage.id === "allowlist" && stage.status === "stop");
       const message = allowlisted
-        ? "Allowlist で停止しました。サンプル値・プレースホルダ・展開式は検出候補から外されます。"
+        ? "Allowlist で停止しました。Allowlist はサンプル値・プレースホルダ・展開式を検出候補から外します。"
         : "検出候補ではありません。形式・文脈・エントロピーの条件に届かなかったか、除外規則に該当しました。";
       body.append(el("p", "result-empty", message));
       return;
@@ -182,7 +182,7 @@
       const error = $("lab-error");
       error.hidden = false;
       error.textContent = "サンプルを読み込めませんでした。" + problem.message +
-        " 手入力での判定はそのまま試せます。ローカルでは python3 -m http.server で開いてください。";
+        "手入力での判定をそのまま試します。ローカルでは python3 -m http.server で開いてください。";
       classifyNow();
     }
   }

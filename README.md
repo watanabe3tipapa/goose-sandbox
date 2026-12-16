@@ -49,7 +49,7 @@ scripts/build.sh
 | ダッシュボードでの表示 | 反映済み（`main` の REAL MODE で表示） |
 | oh-my-mermaid CLI 連携 | 未実施（`.omm/` は手書き） |
 
-生成物を `main` へ反映する条件は [PipelineViz/README.md](PipelineViz/README.md#main-への反映条件) に記載しています。Goose での生成とスキーマ検証が通り、ダッシュボードで表示できることを確認してから反映します。このブランチは `viewer/` を持たないためブランチごとマージせず、Goose ソースと生成した `metrics.json` を `main` へ反映します（ソースは `main` の LP からも辿れます）。
+生成物を `main` へ反映する条件は [PipelineViz/README.md](PipelineViz/README.md#main-への反映条件) に記載しています。Goose での生成とスキーマ検証が通り、ダッシュボードで表示することを確認してから反映します。このブランチは `viewer/` を持たないためブランチごとマージせず、Goose ソースと生成した `metrics.json` を `main` へ反映します（ソースは `main` の LP からも辿ります）。
 
 ### Goose サンプル探訪
 
@@ -228,7 +228,7 @@ python3 -m http.server 8000
 3. ルート `index.html` の Projects にカードを追加する
 4. この README のプロジェクト一覧と構成を更新する
 
-静的な HTML / CSS / JavaScript で完結するプロジェクトは、追加のビルド設定なしでそのまま GitHub Pages に公開できます。
+静的な HTML / CSS / JavaScript で完結するプロジェクトは、追加のビルド設定なしでそのまま GitHub Pages へ公開します。
 
 ## ライセンス
 

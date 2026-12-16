@@ -2,7 +2,7 @@
 
 **思考を、すぐ形にする。リッチテキストと Markdown を往復するローカルファースト・エディタ。**
 
-Goose Editor は、リッチテキストで書きながら Markdown ソースをその場で確認できる、ブラウザだけで動く軽量エディタです。文書は端末内の `localStorage` に自動保存され、PWA としてインストールすればオフラインでも開けます。サーバーもアカウントもビルド工程もありません。
+Goose Editor は、リッチテキストで書きながら Markdown ソースをその場で確認する、ブラウザだけで動く軽量エディタです。エディタは文書を端末内の `localStorage` に自動保存し、PWA としてインストールすればオフラインでも開きます。サーバーもアカウントもビルド工程もありません。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../LICENSE)
 [![Version](https://img.shields.io/badge/version-v0.1.0-57e8ff.svg)](https://github.com/watanabe3tipapa/goose-sandbox)
@@ -16,8 +16,8 @@ Goose Editor は、リッチテキストで書きながら Markdown ソースを
 
 Markdown エディタは「書く」と「ソースを読む」が分かれがちです。Goose Editor はその 2 つを同じ画面に置き、**同じ文書モデル**を共有させます。
 
-- Rich で書けば、Markdown が下の Source Preview に即時反映される
-- Source を編集すれば、Rich の描画が即時更新される
+- Rich で書けば、エディタは Markdown を下の Source Preview へ即時反映します
+- Source を編集すれば、エディタは Rich の描画を即時更新します
 - どちらの面で書いても、保存・検索・書き出しの対象は同じ 1 つの文書
 
 エディタの UI は、ダークな Sci-Fi ワークスペース（Orbitron の見出し、シアンのアクセント、左の DOCUMENTS 一覧、下部の Source Preview）で構成しています。
@@ -64,7 +64,7 @@ python3 -m http.server 8765
 node --test GooseEditor/editor/lib/model.test.js
 ```
 
-外部依存はありません。`lib/model.js` は DOM に触れない純粋ロジックなので、Node で直接検証できます。
+外部依存はありません。`lib/model.js` は DOM に触れない純粋ロジックなので、Node で直接検証します。
 
 ## ショートカット
 
@@ -124,14 +124,14 @@ UI 側の `app.js` は contenteditable の HTML を Markdown へ変換し、こ�
 - `manifest.json` は `start_url` / `scope` を `./` に限定し、192 / 512 / maskable アイコンを同梱
 - `sw.js` はアプリシェル（HTML / JS / manifest / アイコン）のみをキャッシュ
 - 文書データは Service Worker のキャッシュには含めず、`localStorage` にのみ保存
-- 初回訪問後に「インストール」ボタンが表示されます（対応ブラウザ）。iOS Safari では共有メニューの「ホーム画面に追加」を案内
+- 初回訪問後にブラウザは「インストール」ボタンを表示します（対応ブラウザ）。iOS Safari では共有メニューの「ホーム画面に追加」を案内します
 
 ## 制約
 
 - **Goose コンパイラ未接続** — 本実装はブラウザで動くプロトタイプです。Goose 言語の実行・型検査は行いません。
 - **端末内保存のみ** — 同期・共同編集・クラウド保存は対象外です。ブラウザのデータ消去で内容も消えます。
 - **localStorage の容量** — 巨大な文書や画像の埋め込みには向きません。必要な内容はこまめに書き出してください。
-- **Rich 編集の変換範囲** — contenteditable の HTML は見出し・段落・リスト・引用・コード・水平線・基本インラインのみ Markdown 化します。表や任意 HTML は保持されません。
+- **Rich 編集の変換範囲** — contenteditable の HTML は見出し・段落・リスト・引用・コード・水平線・基本インラインのみ Markdown 化します。表や任意 HTML は保持しません。
 
 ## ライセンス
 

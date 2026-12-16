@@ -95,7 +95,7 @@ struct PipelineSnapshot {
   <p>実装済みビューアは、この基本構造に加えて <code>quarantine</code>（隔離ノード）と <code>errors[]</code>（エラーイベント）を参照します。最終的な JSON 形式は <a href="README.md">README のスナップショット形式</a>を参照してください。</p>
 
   <h3>パイプライン・ラッパー</h3>
-  <p>各ステップを <code>measure()</code> でラップし、実行前後のカウンタ差分を自動記録します。Goose の「スコープ終了時に一括解放」されるデータスタックを利用することで、高頻度処理でもメモリリークのリスクを排除します。</p>
+  <p>各ステップを <code>measure()</code> でラップし、実行前後のカウンタ差分を自動記録します。Goose の「スコープ終了時に一括解放する」データスタックを利用することで、高頻度処理でもメモリリークのリスクを排除します。</p>
 <pre><code>fn measure(step_name: u8[:], input_count: varint,
            f: fn() -&gt; varint) -&gt; StepMetrics {
   let t0 = os.now_ms();
@@ -234,7 +234,7 @@ status_map:
   <h2>ファイル構成と実装ステップ</h2>
 
   <h3>目標リポジトリ構成</h3>
-  <p>以下は Goose 実装を含む目標構成です。現行プロトタイプには <code>viewer/</code>、<code>.omm/</code>（<code>config.yaml</code> と <code>data-pipeline/{meta.yaml, diagram.mmd}</code>）、サンプル JSON が含まれ、<code>src/</code>、<code>Makefile</code>、各 Perspective の説明 Markdown は未実装です。</p>
+  <p>以下は Goose 実装を含む目標構成です。現行プロトタイプは <code>viewer/</code>、<code>.omm/</code>（<code>config.yaml</code> と <code>data-pipeline/{meta.yaml, diagram.mmd}</code>）、サンプル JSON に加え、Goose 実装の <code>src/</code> を含みます。<code>Makefile</code> と各 Perspective の説明 Markdown はまだ実装していません。</p>
   <div class="tree">PipelineViz/
 ├── src/
 │   ├── main.goose              <span class="comment"># エントリーポイント</span>
@@ -310,9 +310,9 @@ status_map:
 
 <section>
   <h2>まとめ</h2>
-  <p>本提案では、Goose の高性能・低オーバーヘッドなデータ処理能力と、oh-my-mermaid の構造化されたアーキテクチャ可視化フレームワークを接合することで、データ処理パイプラインの「構造」と「健康状態」を一枚のダッシュボードに統合する道筋を示しました。</p>
+  <p>本提案では、Goose の高性能・低オーバーヘッドなデータ処理能力と oh-my-mermaid のアーキテクチャ可視化フレームワークを接合し、データ処理パイプラインの「構造」と「健康状態」を一枚のダッシュボードに統合する道筋を示しました。</p>
   <p>特に、<code>.omm/</code> ディレクトリを「実行時メトリクスのキャンバス」として再定義し、Mermaid ダイアグラムを静的ドキュメントからライブステータスボードへと昇華させる点が、本試作の独自性となります。</p>
-  <p>静的プロトタイプは <a href="viewer/">viewer/</a> で確認できます。サンプル JSON のポーリングとクライアント側シミュレーションにより、提案した UI の挙動をブラウザ上で試せます。Goose ランタイムへの接続、SSE / WebSocket、<code>prev_diagram</code> の図差分は未実装です。</p>
+  <p>静的プロトタイプは <a href="viewer/">viewer/</a> で確認します。サンプル JSON のポーリングとクライアント側シミュレーションで、提案した UI の挙動をブラウザ上で試します。Goose ランタイムへの接続、SSE / WebSocket、<code>prev_diagram</code> の図差分は未実装です。</p>
 </section>
 
 </main>

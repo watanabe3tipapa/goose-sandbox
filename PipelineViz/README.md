@@ -88,7 +88,7 @@ scripts/verify.sh PipelineViz/out/metrics.json
 
 各ステップは `measure()` で包み、`clock_ns()` の前後差を `elapsed_ms` として記録します。`measure()` のブロックは Goose のコンパイル時関数値なので、計測用の間接呼び出しは生成されません。
 
-隔離されたレコードは `quarantine` ノードに件数を集約し、理由ごとに `errors[]` へ 1 件ずつ記録します。
+隔離したレコードの件数は `quarantine` ノードに集約し、理由ごとに `errors[]` へ 1 件ずつ記録します。
 
 ## 出力スキーマ
 
@@ -144,7 +144,7 @@ scripts/verify.sh PipelineViz/out/metrics.json
 
 ## oh-my-mermaid について
 
-`omm` CLI はこの環境に導入されておらず、`.omm/` をツールで再生成できるかは未確認です。上流の手順では `npm install -g oh-my-mermaid`、`omm setup`、`omm view` を使い、AI コーディングツール内の `/omm-scan` で `.omm/` を生成するとされていますが、このリポジトリでは実行していません。
+`omm` CLI はこの環境に導入しておらず、`.omm/` をツールで再生成するかどうかは未確認です。上流の手順では `npm install -g oh-my-mermaid`、`omm setup`、`omm view` を使い、AI コーディングツール内の `/omm-scan` で `.omm/` を生成しますが、このリポジトリでは実行していません。
 
 現状は手書きの `config.yaml` と `data-pipeline/meta.yaml` を維持し、Goose 側は `metrics.json` の生成だけを担当します。`.omm/` の生成・更新をツールに任せるのは、CLI の入出力を実際に確認できてからにします。
 
