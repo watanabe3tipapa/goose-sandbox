@@ -685,7 +685,7 @@ td code { border: 0; background: var(--bg-deep); font-size: 0.8em; white-space: 
       <div class="section-head">
         <span class="no">03 / STATUS</span>
         <h2 id="status-title">実装状況</h2>
-        <p>ブラウザだけで動くプロトタイプとして実装済み。Goose コンパイラが無い環境でも検証できるよう、コアロジックを分離しています。</p>
+        <p>ブラウザだけで動くプロトタイプとして実装済みです。コアロジックを分離し、書き出し後の文書はオフラインの Goose ツール mdcheck で検査します（ブラウザ内で Goose は実行しません）。</p>
       </div>
       <div class="table-wrap">
         <table>
@@ -699,7 +699,7 @@ td code { border: 0; background: var(--bg-deep); font-size: 0.8em; white-space: 
             <tr><td class="k">エクスポート</td><td class="ok"><span class="state">実装済み</span></td><td>Markdown / HTML / JSON / Quarto / Text</td></tr>
             <tr><td class="k">PWA / オフライン</td><td class="ok"><span class="state">実装済み</span></td><td>manifest、Service Worker、192 / 512 アイコン</td></tr>
             <tr><td class="k">モデルテスト</td><td class="ok"><span class="state">20 件</span></td><td><code>node --test GooseEditor/editor/lib/model.test.js</code></td></tr>
-            <tr><td class="k">Goose コンパイラ連携</td><td class="warn"><span class="state">未接続</span></td><td>本プロトタイプはブラウザ版。Goose コアへの差し替えを想定</td></tr>
+            <tr><td class="k">Goose コンパイラ連携</td><td class="ok"><span class="state">実装済み（オフライン）</span></td><td>Goose mdcheck が Markdown / Quarto / MDV を検査（<code>tools/mdcheck.goose</code>）</td></tr>
             <tr><td class="k">同期・共同編集</td><td class="warn"><span class="state">対象外</span></td><td>ローカルファーストを優先し、サーバーを持たない</td></tr>
           </tbody>
         </table>
