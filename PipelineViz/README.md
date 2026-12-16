@@ -164,7 +164,7 @@ scripts/verify.sh PipelineViz/out/metrics.json
 - [x] Colab VM の中身を点検する付録セルをノートブックに追加する（`main` の `9300a5b`、秘密情報を含みそうな環境変数はマスク）
 - [x] ノードエージェント試作を「できるがやってはいけない」枠組みで紹介し、Colab と自分の Docker / OrbStack VM の試し方を分ける（`main` の `91559ba` / `18e0052`）
 - [x] Goose v2026.6 で再検証し、スナップショットを再生成する（`main` の `06ac327`、macOS arm64 + Linux x64 コンテナで確認）
-- [x] ノートブック全セルをクリーンな Linux x64 環境で実行検証する（`main` の `06ac327`。検証で見つかった `gcc` / `nodejs` 追加の不足を修正済み。Colab ランタイム自体での実行のみ未実施）
+- [x] ノートブック全セルをクリーンな Linux x64 環境で実行検証する（`main` の `06ac327`。検証で見つかった `gcc` / `nodejs` 追加の不足を修正済み。Colab での試用は行わない方針）
 - [x] oh-my-mermaid CLI を実地検証する（`omm list/status/validate/view` は動作、生成の `/omm-scan` は Claude Code 向けでこの環境では使えないため手書き `.omm/` を維持）
 
 ## ドキュメント
