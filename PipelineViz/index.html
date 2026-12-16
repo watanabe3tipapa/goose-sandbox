@@ -556,7 +556,7 @@ errors: row has fewer than three fields ×1 / amount is not a number ×1 / amoun
         Google Colab でも同じ流れを試せます:
         <a href="https://colab.research.google.com/github/watanabe3tipapa/goose-sandbox/blob/main/PipelineViz/colab/goose-etl.ipynb">Open in Colab</a> /
         <a href="colab/goose-etl.ipynb">goose-etl.ipynb</a>。
-        Goose は検証済みの v2026.4（Linux x64）に固定し、環境チェックとヘッダー確認のセルを含みます。末尾の付録では、Colab VM の中身（OS・CPU・GPU・ツールチェーン・環境変数など）を点検できます。
+        Goose は検証済みの v2026.4（Linux x64）に固定し、環境チェックとヘッダー確認のセルを含みます。末尾の付録では、Colab VM の中身（OS・CPU・GPU・ツールチェーン・環境変数など）を点検できます。技術的には1つの VM をエッジノードとして点検・実行・報告するところまで「できます」が、Colab の無料ランタイムを分散ワーカーや Web サービスとして運用することは規約で禁じられているため、本ノートは対話セッション内の試作として紹介します（実働は自前の VM を想定）。
       </p>
     </section>
 
@@ -704,7 +704,8 @@ GOOSE=/path/to/goose scripts/build.sh PipelineViz/viewer/data/goose-metrics.json
 │   │   ├── metrics.goose         # StepMetrics / PipelineSnapshot / JSON 出力
 │   │   └── sample.csv            # 検証用入力（正常5件・隔離3件）
 │   ├── colab/
-│   │   └── goose-etl.ipynb       # Google Colab 用ノートブック
+│   │   ├── goose-etl.ipynb       # Google Colab 用ノートブック
+│   │   └── node_agent.py         # VM非依存のノードエージェント試作
 │   ├── assets/
 │   │   └── brutalist-doc.css     # ドキュメント共通スタイル
 │   ├── .omm/
@@ -727,6 +728,7 @@ GOOSE=/path/to/goose scripts/build.sh PipelineViz/viewer/data/goose-metrics.json
       <h2 id="limits-heading">現在の制限</h2>
       <ul class="intro">
         <li>既定の <code>goose-etl</code> は同梱 Goose 実装で生成した静的スナップショットを表示します。公開サイトから Goose プロセスへライブ接続はしておらず、再生成はローカル実行が必要です。他のパイプラインはサンプル JSON とブラウザ内シミュレーションです。</li>
+        <li>Google Colab のノートブックは試作・点検用です。技術的には VM をエッジノードとして点検し Goose を実行できても、Colab の無料ランタイムを分散ワーカー、Web サービス、SSH 常駐サーバーとして運用することは規約で禁止されています。</li>
         <li>ライブ更新はポーリング方式です。SSE / WebSocket による配信は今後の実装対象です。</li>
         <li>Mermaid の描画は独自の HTML / SVG 表現で、Mermaid ランタイムは読み込んでいません。ソース出力のみ対応しています。</li>
         <li>大規模ダイアグラムの仮想化や、複数パイプラインの同時監視は未対応です。</li>

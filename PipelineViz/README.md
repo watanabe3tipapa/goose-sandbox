@@ -146,6 +146,7 @@ Colab 向けノートブック [`PipelineViz/colab/goose-etl.ipynb`](colab/goose
 - Linux 配布物の構成は確認済みですが、このノートブックの Colab ランタイムでの実行は未確認です。失敗時は環境チェックセルの出力で箇所が分かるようになっています。
 - Colab の出力はセッション内の一時ファイルです。ダッシュボードへ反映するには生成 JSON を `viewer/data/goose-metrics.json` としてリポジトリに取り込みます。
 - ノートブック末尾の付録セルで、Colab VM の中身（OS・CPU・メモリ・ディスク・GPU・ツールチェーン・主要パッケージ・ファイルシステム・プロセス・環境変数）を点検できます。環境変数の秘密情報を含みそうなキーはマスクされますが、ホスト名や公開 IP などはセッションを特定しうるため、結果を共有する場合は確認してください。
+- **「できる」けれども「やってはいけないこと」**: 技術的には、1つの VM を点検し、Goose を実行し、共有可能な報告 JSON を出す「ノードエージェント」の試作ができます（`PipelineViz/colab/node_agent.py`、ノートブック第7節）。しかし Colab の無料ランタイムを分散コンピューティング・ワーカー、Web サービス、SSH 常駐サーバーとして運用することは公式 FAQ で禁止されています（https://research.google.com/colaboratory/faq.html）。本ノートは対話セッション内の試作・点検として紹介するもので、実働の Edge Platform では同じエージェントを自前で管理する VM で動かす設計にします。
 
 ### 自分のデータに差し替える
 
@@ -315,7 +316,9 @@ goose-sandbox/
 │   │   ├── metrics.goose         # StepMetrics / PipelineSnapshot / JSON 出力
 │   │   └── sample.csv            # 検証用入力（正常5件・隔離3件）
 │   ├── colab/
-│   │   └── goose-etl.ipynb       # Google Colab 用ノートブック
+│   │   ├── goose-etl.ipynb       # Google Colab 用ノートブック
+│   │   ├── node_agent.py         # VM非依存のノードエージェント試作
+│   │   └── test_node_agent.py    # ノードエージェントのスモークテスト
 │   ├── .omm/
 │   │   ├── config.yaml           # Perspective 一覧
 │   │   └── data-pipeline/
