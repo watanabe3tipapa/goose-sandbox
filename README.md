@@ -32,13 +32,14 @@ Goose ソースは `main` にも同梱し、`scripts/build.sh` でローカル�
 
 ### Pipeline Viz
 
-Goose の実行時メトリクスと oh-my-mermaid の Perspective 構造を接合し、データ処理パイプラインの「流れ」と「健康状態」を可視化する静的プロトタイプです。
+同梱した Goose 実装で生成したメトリクスと oh-my-mermaid の Perspective 構造を接合し、データ処理パイプラインの「流れ」と「健康状態」を可視化する静的プロトタイプです。
 
 > **既定の `goose-etl` は REAL MODE、`etl-main` / `etl-reporting` はデモモードです。** REAL MODE が表示するのは、同梱の `PipelineViz/src/` を Goose v2026.4 で実行して生成した `viewer/data/goose-metrics.json` です。ソースはこのブランチから再生成できますが、公開サイトから Goose ランタイムへライブ接続しているわけではありません。
 
 - LP: [https://watanabe3tipapa.github.io/goose-sandbox/PipelineViz/](https://watanabe3tipapa.github.io/goose-sandbox/PipelineViz/)
 - Dashboard: [https://watanabe3tipapa.github.io/goose-sandbox/PipelineViz/viewer/](https://watanabe3tipapa.github.io/goose-sandbox/PipelineViz/viewer/)
 - Goose 言語ガイド: [PipelineViz/goose_language_guide.html](PipelineViz/goose_language_guide.html)
+- Google Colab: [PipelineViz/colab/goose-etl.ipynb](PipelineViz/colab/goose-etl.ipynb)
 - 実装提案資料: [PipelineViz/pipeline_viz_proposal.html](PipelineViz/pipeline_viz_proposal.html)
 - 実装状況: 下記「実装状態」を参照
 

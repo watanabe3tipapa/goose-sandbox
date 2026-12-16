@@ -138,6 +138,14 @@ GOOSE=/path/to/goose scripts/build.sh PipelineViz/viewer/data/goose-metrics.json
 GOOSE=/path/to/goose scripts/build.sh PipelineViz/viewer/data/goose-metrics.json /path/to/input.csv
 ```
 
+#### Google Colab で実行する
+
+Colab 向けノートブック [`PipelineViz/colab/goose-etl.ipynb`](colab/goose-etl.ipynb)（[Open in Colab](https://colab.research.google.com/github/watanabe3tipapa/goose-sandbox/blob/main/PipelineViz/colab/goose-etl.ipynb)）を用意しています。環境チェック→ヘッダー確認（必要時のみ `libc6-dev` 追加）→Goose v2026.4 Linux x64 の入手→リポジトリの clone→`scripts/build.sh` 実行→生成物の表示、という順に進みます。
+
+- Goose は検証済みの v2026.4 に固定しています（最新版での動作は未確認）。
+- Linux 配布物の構成は確認済みですが、このノートブックの Colab ランタイムでの実行は未確認です。失敗時は環境チェックセルの出力で箇所が分かるようになっています。
+- Colab の出力はセッション内の一時ファイルです。ダッシュボードへ反映するには生成 JSON を `viewer/data/goose-metrics.json` としてリポジトリに取り込みます。
+
 ### 自分のデータに差し替える
 
 表示設定は `PipelineViz/.omm/data-pipeline/meta.yaml`、スナップショットは `PipelineViz/viewer/data/*.json` にあります。ビューアは起動時に `meta.yaml` を読み、`pipelines[]` の `metrics_url` を解決して JSON を取得します。取得に失敗した場合は `viewer/index.html` 内の `FALLBACK_SNAPSHOT`（ETL 本流の埋め込みサンプル）が使われます。
@@ -305,6 +313,8 @@ goose-sandbox/
 │   │   ├── pipeline.goose        # Extract → Transform → Load と隔離
 │   │   ├── metrics.goose         # StepMetrics / PipelineSnapshot / JSON 出力
 │   │   └── sample.csv            # 検証用入力（正常5件・隔離3件）
+│   ├── colab/
+│   │   └── goose-etl.ipynb       # Google Colab 用ノートブック
 │   ├── .omm/
 │   │   ├── config.yaml           # Perspective 一覧
 │   │   └── data-pipeline/
