@@ -357,7 +357,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
         データ処理パイプラインは、ステップが増えるほど「いま何が起きているか」を把握するコストが急増します。ログを追い、メトリクスを突き合わせ、どのステップが遅いのか、どこでレコードが落ちているのかを推測する。Pipeline Viz は、その確認作業を図の上に引き寄せます。
       </p>
       <p class="intro">
-        Goose の低オーバーヘッドな計測と、oh-my-mermaid の構造化されたダイアグラムを組み合わせ、<strong>「構造」と「状態」を同じ枠組みで管理する</strong>のが本試作の狙いです。図は静的なドキュメントではなく、Goose 実装で生成したメトリクス・スナップショットを反映するビューとして公開しています。
+        Goose の低オーバーヘッドな計測と oh-my-mermaid のダイアグラム構造を組み合わせ、<strong>「構造」と「状態」を同じ枠組みで管理する</strong>のが本試作の狙いです。図は静的なドキュメントではなく、Goose 実装で生成したメトリクス・スナップショットを反映するビューとして公開しています。
       </p>
 
       <div class="cards">
@@ -370,7 +370,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
         <article class="card">
           <span class="card-label">who</span>
           <h3>開発・運用・データ担当へ</h3>
-          <p>パイプラインを開発する人、日々の実行を監視する人、ボトルネックを特定したい人。ブラウザで開くだけで、同じビューを共有できます。</p>
+          <p>パイプラインを開発する人、日々の実行を監視する人、ボトルネックを特定したい人。ブラウザで開くだけで、同じビューを共有します。</p>
           <div class="tags"><span class="tag">developer</span><span class="tag">sre</span><span class="tag">data</span></div>
         </article>
         <article class="card">
@@ -385,26 +385,26 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
       <ol class="steps">
         <li>
           <h3>いま、どのステップが動いているか</h3>
-          <p>各ステップのレコード数とレイテンシをライブ表示します。実行のたびに値が更新され、最終更新時刻も確認できます。</p>
+          <p>各ステップのレコード数とレイテンシをライブ表示します。実行のたびにビューアが値を更新し、最終更新時刻も表示します。</p>
         </li>
         <li>
           <h3>どこで詰まっているか</h3>
-          <p>遅延の大きいステップを強調し、ステップ別レイテンシの内訳を表示します。クリックすると詳細パネルで入出力を確認できます。</p>
+          <p>遅延の大きいステップを強調し、ステップ別レイテンシの内訳を表示します。クリックすると詳細パネルが入出力を表示します。</p>
         </li>
         <li>
           <h3>前回から何が変わったか</h3>
           <p>Diff モードで、前回スナップショットとのレコード数・処理時間の差分をノード上に表示します。</p>
         </li>
         <li>
-          <h3>エラーはどこへ隔離されたか</h3>
-          <p>検証に失敗したレコードは <code>@error-handler</code> に分岐します。隔離件数と最近のエラーを追跡できます。</p>
+          <h3>エラーをどこへ隔離するのか</h3>
+          <p>検証に失敗したレコードは <code>@error-handler</code> に分岐します。ビューアは隔離件数と最近のエラーを追跡します。</p>
         </li>
       </ol>
     </section>
 
     <section id="preview" aria-labelledby="preview-heading">
       <h2 id="preview-heading">ダッシュボード</h2>
-      <p class="intro">ブラウザで開くと、既定の <code>goose-etl</code> は Goose 生成スナップショット（REAL MODE）を読み込みます。下のイメージは ETL 本流サンプル（DEMO MODE）の数値です。ノードのクリック、Diff、アラート、Perspective の切り替えを試せます。</p>
+      <p class="intro">ブラウザで開くと、既定の <code>goose-etl</code> は Goose 生成スナップショット（REAL MODE）を読み込みます。下のイメージは ETL 本流サンプル（DEMO MODE）の数値です。ノードのクリック、Diff、アラート、Perspective の切り替えを試します。</p>
       <div class="preview" aria-label="ダッシュボードのイメージ">
         <div class="preview-bar">
           <span class="preview-brand">Pipeline Viz</span>
@@ -546,35 +546,35 @@ errors: row has fewer than three fields ×1 / amount is not a number ×1 / amoun
 
       <h3 style="margin-top:22px;">再生成する</h3>
       <pre><code>GOOSE=/path/to/goose scripts/build.sh PipelineViz/viewer/data/goose-metrics.json
-# Goose コンパイラが PATH にある場合は GOOSE=/path/to/goose を省略できます</code></pre>
+# Goose コンパイラが PATH にある場合は GOOSE=/path/to/goose を省略します</code></pre>
       <p class="intro">
         <a href="viewer/?pipeline=goose-etl">REAL MODE でダッシュボードを開く</a> /
         <a href="../scripts/build.sh">scripts/build.sh</a> /
         <a href="../scripts/verify.sh">scripts/verify.sh</a>
       </p>
       <p class="intro">
-        Google Colab でも同じ流れを試せます:
+        Google Colab でも同じ流れを試します:
         <a href="https://colab.research.google.com/github/watanabe3tipapa/goose-sandbox/blob/main/PipelineViz/colab/goose-etl.ipynb">Open in Colab</a> /
         <a href="colab/goose-etl.ipynb">goose-etl.ipynb</a>。
-        Goose は検証済みの v2026.4（Linux x64）に固定し、環境チェックとヘッダー確認のセルを含みます。末尾の付録では、Colab VM の中身（OS・CPU・GPU・ツールチェーン・環境変数など）を点検できます。技術的には1つの VM をエッジノードとして点検・実行・報告するところまで「できます」が、Colab の無料ランタイムを分散ワーカーや Web サービスとして運用することは規約で禁じられているため、これは「できる」けれども「やってはいけないこと」として紹介します（本ノートは対話セッション内の試作、実働は自前の VM を想定）。
-        自分の環境で試す場合は Colab の代わりに Docker / OrbStack VM で同じ <code>node_agent.py</code> を実行できます（手順はノートと README）。Apple Silicon の OrbStack では Linux が arm64 既定のため、Goose の linux-x64 には amd64 エミュレーションかホスト macOS 版 Goose が必要です。
+        Goose は検証済みの v2026.4（Linux x64）に固定し、環境チェックとヘッダー確認のセルを含みます。末尾の付録では、Colab VM の中身（OS・CPU・GPU・ツールチェーン・環境変数など）を点検します。技術的には1つの VM をエッジノードとして点検・実行・報告するところまで行えますが、Colab の無料ランタイムを分散ワーカーや Web サービスとして運用することは規約が禁じているため、これは「できる」けれども「やってはいけないこと」として紹介します（本ノートは対話セッション内の試作、実働は自前の VM を想定）。
+        自分の環境で試す場合は Colab の代わりに Docker / OrbStack VM で同じ <code>node_agent.py</code> を実行します（手順はノートと README）。Apple Silicon の OrbStack では Linux が arm64 既定のため、Goose の linux-x64 には amd64 エミュレーションかホスト macOS 版 Goose を使います。
       </p>
     </section>
 
     <section id="features" aria-labelledby="features-heading">
       <h2 id="features-heading">主な機能</h2>
-      <p class="intro">提案資料の UI 仕様をもとに、静的サイトで動く範囲を実装したプロトタイプです。バックエンドなしで動作し、サンプルデータを差し替えるだけで自分のパイプラインに適用できます。</p>
+      <p class="intro">提案資料の UI 仕様をもとに、静的サイトで動く範囲を実装したプロトタイプです。バックエンドなしで動作し、サンプルデータを差し替えるだけで自分のパイプラインへ適用します。</p>
       <div class="cards">
         <article class="card">
           <span class="card-label">live</span>
           <h3>ライブ更新</h3>
-          <p><code>meta.yaml</code> の <code>poll_interval_ms</code> 間隔でメトリクスを再取得。更新がなければブラウザ内シミュレーションで動きを保ち、LIVE / PAUSED を切り替えられます。</p>
+          <p><code>meta.yaml</code> の <code>poll_interval_ms</code> 間隔でメトリクスを再取得します。更新がなければブラウザ内シミュレーションで動きを保ち、LIVE / PAUSED を切り替えます。</p>
           <div class="tags"><span class="tag">polling</span><span class="tag">status</span></div>
         </article>
         <article class="card">
           <span class="card-label">meta-driven</span>
           <h3>meta.yaml 駆動</h3>
-          <p>メトリクス URL、ポーリング間隔、ステータス色、パイプライン一覧を <code>.omm/data-pipeline/meta.yaml</code> から読み込みます。設定変更は「meta.yaml を再読込」で即時反映できます。</p>
+          <p>メトリクス URL、ポーリング間隔、ステータス色、パイプライン一覧を <code>.omm/data-pipeline/meta.yaml</code> から読み込みます。「meta.yaml を再読込」で設定変更を即時反映します。</p>
           <div class="tags"><span class="tag">.omm/</span><span class="tag">config</span><span class="tag">multi-pipeline</span></div>
         </article>
         <article class="card">
@@ -586,7 +586,7 @@ errors: row has fewer than three fields ×1 / amount is not a number ×1 / amoun
         <article class="card">
           <span class="card-label">diff</span>
           <h3>Diff モード</h3>
-          <p>前回スナップショットとの差分をノードに表示。レコード数やレイテンシの変化を、図を見たまま確認できます。</p>
+          <p>前回スナップショットとの差分をノードに表示します。レコード数やレイテンシの変化を図上で確認します。</p>
           <div class="tags"><span class="tag">snapshot</span><span class="tag">delta</span></div>
         </article>
         <article class="card">
@@ -598,37 +598,37 @@ errors: row has fewer than three fields ×1 / amount is not a number ×1 / amoun
         <article class="card">
           <span class="card-label">drill-down</span>
           <h3>ドリルダウン</h3>
-          <p>ノードをクリックすると、入出力・処理時間・メッセージ・差分を右パネルに表示。Escape で選択を解除できます。</p>
+          <p>ノードをクリックすると、入出力・処理時間・メッセージ・差分を右パネルに表示します。Escape で選択を解除します。</p>
           <div class="tags"><span class="tag">inspector</span><span class="tag">@link</span></div>
         </article>
         <article class="card">
           <span class="card-label">perspectives</span>
           <h3>4 つの Perspective</h3>
-          <p>data-pipeline、overall-architecture、error-handler、performance-metrics を切り替え、構造と状態を多角的に確認できます。</p>
+          <p>data-pipeline、overall-architecture、error-handler、performance-metrics を切り替えます。ビューアは構造と状態を多角的に確認します。</p>
           <div class="tags"><span class="tag">.omm/</span><span class="tag">view</span></div>
         </article>
         <article class="card">
           <span class="card-label">mermaid</span>
           <h3>Mermaid ソース出力</h3>
-          <p>現在の状態から Mermaid 定義を生成して表示。classDef による状態色を含み、既存の oh-my-mermaid ワークフローへ持ち出せます。</p>
+          <p>現在の状態から Mermaid 定義を生成して表示します。classDef による状態色を含み、既存の oh-my-mermaid ワークフローへ持ち出します。</p>
           <div class="tags"><span class="tag">classDef</span><span class="tag">export</span></div>
         </article>
         <article class="card">
           <span class="card-label">metrics</span>
           <h3>時系列チャート</h3>
-          <p>スループットと隔離レコード数の推移をインライン SVG で描画。ステップ別レイテンシも横棒で比較できます。</p>
+          <p>スループットと隔離レコード数の推移をインライン SVG で描画します。ステップ別レイテンシも横棒で比較します。</p>
           <div class="tags"><span class="tag">svg</span><span class="tag">history</span></div>
         </article>
         <article class="card">
           <span class="card-label">demo</span>
           <h3>障害注入</h3>
-          <p>「障害を注入」で Transform を一時的に Error 状態にし、アラートや色の変化を確認できます。「復旧させる」で戻ります。</p>
+          <p>「障害を注入」で Transform を一時的に Error 状態にし、アラートや色の変化を確認します。「復旧させる」で元へ戻します。</p>
           <div class="tags"><span class="tag">demo</span><span class="tag">error</span></div>
         </article>
         <article class="card">
           <span class="card-label">static</span>
           <h3>GitHub Pages 対応</h3>
-          <p>ビルド不要の HTML / CSS / JavaScript と JSON だけで構成。相対パスで動作するため、プロジェクト Pages のサブパスにも配置できます。</p>
+          <p>ビルド不要の HTML / CSS / JavaScript と JSON だけで構成します。相対パスで配置するため、プロジェクト Pages のサブパスにもそのまま置きます。</p>
           <div class="tags"><span class="tag">pages</span><span class="tag">no-build</span></div>
         </article>
       </div>
@@ -668,7 +668,7 @@ GOOSE=/path/to/goose scripts/build.sh PipelineViz/viewer/data/goose-metrics.json
         </li>
         <li>
           <h3>サンプルデータを自分のパイプラインに差し替える</h3>
-          <p><code>.omm/data-pipeline/meta.yaml</code> の <code>pipelines[]</code> にメトリクス URL を追加し、<code>viewer/data/</code> の JSON を編集します。複数パイプラインはサイドバーのセレクタで切り替えられます。取得に失敗した場合は、HTML 内の埋め込みサンプルで動作します。</p>
+          <p><code>.omm/data-pipeline/meta.yaml</code> の <code>pipelines[]</code> にメトリクス URL を追加し、<code>viewer/data/</code> の JSON を編集します。サイドバーのセレクタで複数パイプラインを切り替えます。取得に失敗した場合は HTML 内の埋め込みサンプルで動作します。</p>
           <pre><code>pipelines:
   - id: goose-etl
     label: Goose ETL（REAL）
@@ -729,7 +729,7 @@ GOOSE=/path/to/goose scripts/build.sh PipelineViz/viewer/data/goose-metrics.json
       <h2 id="limits-heading">現在の制限</h2>
       <ul class="intro">
         <li>既定の <code>goose-etl</code> は同梱 Goose 実装で生成した静的スナップショットを表示します。公開サイトから Goose プロセスへライブ接続はしておらず、再生成はローカル実行が必要です。他のパイプラインはサンプル JSON とブラウザ内シミュレーションです。</li>
-        <li>Google Colab のノートブックは試作・点検用です。技術的には VM をエッジノードとして点検し Goose を実行できても、Colab の無料ランタイムを分散ワーカー、Web サービス、SSH 常駐サーバーとして運用することは規約で禁止されています。</li>
+        <li>Google Colab のノートブックは試作・点検用です。技術的には VM をエッジノードとして点検し Goose を実行できても、Colab の無料ランタイムを分散ワーカー、Web サービス、SSH 常駐サーバーとして運用することを規約が禁じます。</li>
         <li>ライブ更新はポーリング方式です。SSE / WebSocket による配信は今後の実装対象です。</li>
         <li>Mermaid の描画は独自の HTML / SVG 表現で、Mermaid ランタイムは読み込んでいません。ソース出力のみ対応しています。</li>
         <li>大規模ダイアグラムの仮想化や、複数パイプラインの同時監視は未対応です。</li>
@@ -740,7 +740,7 @@ GOOSE=/path/to/goose scripts/build.sh PipelineViz/viewer/data/goose-metrics.json
 
     <div class="cta">
       <h3>処理の流れを、確かめる。</h3>
-      <p>Goose 生成スナップショット（REAL MODE）と、サンプルデータのライブシミュレーションの両方を試せます。</p>
+      <p>Goose 生成スナップショット（REAL MODE）と、サンプルデータのライブシミュレーションの両方を試します。</p>
       <a class="btn" href="viewer/">ダッシュボードを開く</a>
       <a class="btn btn-ghost" href="#goose-implementation">Goose 実装を見る</a>
       <a class="btn btn-ghost" href="pipeline_viz_proposal.html">提案資料を読む</a>

@@ -473,7 +473,7 @@ footer.site a { color: var(--fg); text-decoration: underline; text-decoration-th
           <span>sentinel-mbp · 29 procs</span>
           <span class="spacer">demo snapshot</span>
         </div>
-        <svg viewBox="0 0 520 292" role="img" aria-label="launchd を根として Safari と unknown_agent が連なるプロセスツリー。unknown_agent は未署名で赤く強調されている。">
+        <svg viewBox="0 0 520 292" role="img" aria-label="launchd を根として Safari と unknown_agent が連なるプロセスツリー。未署名の unknown_agent を赤く強調します。">
           <defs>
             <linearGradient id="nodeBg" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#ffffff"/>
@@ -586,7 +586,7 @@ footer.site a { color: var(--fg); text-decoration: underline; text-decoration-th
         <article class="feature">
           <span class="icon" aria-hidden="true">A</span>
           <h3>アラートレール</h3>
-          <p>Error / Warning をスコア順に一覧。クリックで該当ノードへ移動し、理由を確認できます。</p>
+          <p>Error / Warning をスコア順に一覧します。クリックで該当ノードへ移動し、理由を確認します。</p>
         </article>
         <article class="feature">
           <span class="icon" aria-hidden="true">D</span>
@@ -596,7 +596,7 @@ footer.site a { color: var(--fg); text-decoration: underline; text-decoration-th
         <article class="feature">
           <span class="icon" aria-hidden="true">N</span>
           <h3>ネットワーク相関</h3>
-          <p>lsof から TCP / UDP の接続先をプロセス単位で表示。未知の外向き接続を署名と並べて確認できます。</p>
+          <p>lsof から TCP / UDP の接続先をプロセス単位で表示します。未知の外向き接続を署名と並べて確認します。</p>
         </article>
         <article class="feature">
           <span class="icon" aria-hidden="true">H</span>
@@ -673,7 +673,7 @@ python3 -m http.server 8000
            &amp;<span class="a">baseline</span>=process_baseline.json</code></pre>
         </div>
       </div>
-      <p class="notes">署名確認には <code>codesign</code>、接続確認には <code>lsof</code> を使います。権限のないプロセスは署名が「未確認」になり、Warning として残ります。<code>--no-codesign</code> / <code>--no-network</code> で省略も可能です。</p>
+      <p class="notes">署名確認には <code>codesign</code>、接続確認には <code>lsof</code> を使います。権限のないプロセスについては署名を「未確認」とし、Warning として残します。<code>--no-codesign</code> / <code>--no-network</code> で省略します。</p>
     </section>
 
     <section class="section" aria-labelledby="limits-heading">

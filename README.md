@@ -14,7 +14,7 @@ Goose をはじめとする実験プロジェクトを、プロジェクトご�
 | `main` | 静的サイト・ダッシュボードの公開用。Goose 実装（`PipelineViz/src/`）と生成スナップショットを同梱 | 公開する |
 | `goose` | Goose 実装・メトリクス生成・データフロー検証の開発用。ダッシュボードは含みません | 公開しない |
 
-Goose ソースは `main` にも同梱し、`scripts/build.sh` でローカルに再生成・検証できます。ダッシュボードの REAL MODE は、そのソースで生成した `PipelineViz/viewer/data/goose-metrics.json` の静的スナップショットを表示します。GitHub Pages 上で Goose ランタイムがライブ実行されるわけではありません。
+Goose ソースは `main` にも同梱し、`scripts/build.sh` でローカルに再生成し、検証します。ダッシュボードの REAL MODE は、そのソースで生成した `PipelineViz/viewer/data/goose-metrics.json` の静的スナップショットを表示します。GitHub Pages は Goose ランタイムをライブ実行しません。
 
 ---
 
@@ -34,7 +34,7 @@ Goose ソースは `main` にも同梱し、`scripts/build.sh` でローカル�
 
 同梱した Goose 実装で生成したメトリクスと oh-my-mermaid の Perspective 構造を接合し、データ処理パイプラインの「流れ」と「健康状態」を可視化する静的プロトタイプです。
 
-> **既定の `goose-etl` は REAL MODE、`etl-main` / `etl-reporting` はデモモードです。** REAL MODE が表示するのは、同梱の `PipelineViz/src/` を Goose v2026.4 で実行して生成した `viewer/data/goose-metrics.json` です。ソースはこのブランチから再生成できますが、公開サイトから Goose ランタイムへライブ接続しているわけではありません。
+> **既定の `goose-etl` は REAL MODE、`etl-main` / `etl-reporting` はデモモードです。** REAL MODE が表示するのは、同梱の `PipelineViz/src/` を Goose v2026.4 で実行して生成した `viewer/data/goose-metrics.json` です。ソースはこのブランチから再生成しますが、公開サイトは Goose ランタイムへライブ接続しません。
 
 - LP: [https://watanabe3tipapa.github.io/goose-sandbox/PipelineViz/](https://watanabe3tipapa.github.io/goose-sandbox/PipelineViz/)
 - Dashboard: [https://watanabe3tipapa.github.io/goose-sandbox/PipelineViz/viewer/](https://watanabe3tipapa.github.io/goose-sandbox/PipelineViz/viewer/)
@@ -88,7 +88,7 @@ macOS の launchd ジョブを 4 つの配置レーンとベンダーで読み�
 
 ### Gander
 
-7 つの実験展示を、問い・パイプライン・7 つの仕組みで横断して読むアトラスです。07 自身は秘密検出の 7 段階を試せる KeyLint Lab として内包し、Goose 言語の特色をコードとデータスタックモデルで読むコーナーも併設しています。
+7 つの実験展示を、問い・パイプライン・7 つの仕組みで横断して読むアトラスです。07 自身は秘密検出の 7 段階を試す KeyLint Lab を内包し、Goose 言語の特色をコードとデータスタックモデルで読むコーナーも併設します。
 
 - LP: [https://watanabe3tipapa.github.io/goose-sandbox/Gander/](https://watanabe3tipapa.github.io/goose-sandbox/Gander/)
 - Atlas: [https://watanabe3tipapa.github.io/goose-sandbox/Gander/atlas/](https://watanabe3tipapa.github.io/goose-sandbox/Gander/atlas/)
@@ -234,7 +234,7 @@ python3 -m http.server 8000
 3. ルート `index.html` の Projects にカードを追加する
 4. この README のプロジェクト一覧と構成を更新する
 
-静的な HTML / CSS / JavaScript で完結するプロジェクトは、追加のビルド設定なしでそのまま GitHub Pages に公開できます。
+静的な HTML / CSS / JavaScript で完結するプロジェクトは、追加のビルド設定なしでそのまま GitHub Pages へ公開します。
 
 ## ライセンス
 

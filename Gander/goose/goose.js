@@ -150,7 +150,7 @@
 
   function enterScope() {
     state.stack = G.enterScope(state.stack, "loop");
-    state.log = "loop スコープに入りました。ここから積むバイトは、抜けるときにまとめて解放されます。";
+    state.log = "loop スコープに入りました。ここから積むバイトは、抜けるときにまとめて解放します。";
     renderStack();
   }
 

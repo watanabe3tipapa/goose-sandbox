@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Crect x='6' y='6' width='20' height='20' fill='%2300e5a8' stroke='%230b0b0b' stroke-width='4'/%3E%3Cpath d='M8 16c3-4 5.5-6 8-6s5 2 8 6c-3 4-5.5 6-8 6s-5-2-8-6Z' fill='none' stroke='%230b0b0b' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%230b0b0b'/%3E%3C/svg%3E">
 <title>Goose Language Corner — ヒープなし・GCなし・ライフタイム注釈なし</title>
-<meta name="description" content="Goose プログラミング言語の特色を、データスタック・安定した参照・インライン配置・相対参照・共有メモリなしのスレッドから読むコーナー。データスタックの解放を試せるモデル付き。">
+<meta name="description" content="Goose プログラミング言語の特色を、データスタック・安定した参照・インライン配置・相対参照・共有メモリなしのスレッドから読むコーナー。データスタックの解放を試すモデル付き。">
 <meta property="og:title" content="Goose Language Corner — ヒープなし・GCなし・ライフタイム注釈なし">
 <meta property="og:description" content="Goose の 8 つの特色をコードと対話モデルで読む。goose-sandbox の言語コーナー。">
 <meta property="og:type" content="website">
@@ -93,7 +93,7 @@
       <div class="section-head">
         <span class="section-no">01 — LANGUAGE FEATURES</span>
         <h2 id="features-heading">8 つの特色</h2>
-        <p>メモリモデルからスレッドまで、Goose が C++ や Rust と違う点をコードと一緒に並べます。各カードのサンプルリンクから実物へ移動できます。</p>
+        <p>メモリモデルからスレッドまで、Goose が C++ や Rust と違う点をコードと一緒に並べます。各カードのサンプルリンクから実物へ移動します。</p>
       </div>
       <div id="feature-grid" class="grid-2" aria-live="polite">
         <p class="empty">特色を読み込んでいます…</p>
@@ -108,7 +108,7 @@
       <div class="section-head">
         <span class="section-no">02 — DATA STACK MODEL</span>
         <h2 id="stack-heading">解放を目で見る</h2>
-        <p>Goose のデータスタックを単純化したモデルです。スコープに入り、バイトを積み、スコープを抜けると、内側の領域が 1 回の巻き戻しで解放されることを確認できます。</p>
+        <p>Goose のデータスタックを単純化したモデルです。スコープに入り、バイトを積み、スコープを抜けると、モデルは内側の領域を 1 回の巻き戻しで解放します。その様子を確認します。</p>
       </div>
       <div class="lab-grid">
         <div class="lab-form">
@@ -140,7 +140,7 @@
         <div class="card">
           <span class="kicker">live model</span>
           <h3>スコープを抜けると、まとめて戻る</h3>
-          <p>内側のスコープで積んだバイトは、抜けるときにまとめて解放されます。個別の free は呼ばれず、デストラクタも走りません。</p>
+          <p>内側のスコープで積んだバイトは、抜けるときにまとめて解放します。Goose は個別の free を呼ばず、デストラクタも走らせません。</p>
           <div class="stack-meter" aria-hidden="true"><span id="stack-bar"></span></div>
           <div class="stack-stats">
             <div class="stack-stat"><span>used</span><b id="stack-used">0 B</b></div>
@@ -157,7 +157,7 @@
       <div class="section-head">
         <span class="section-no">03 — READ THE CODE</span>
         <h2 id="samples-heading">実物を読む</h2>
-        <p>特色を確認したら、Goose サンプル探訪の実コードへ進みます。ここからは公式サンプル（Apache-2.0、コミット固定）をそのまま読めます。</p>
+        <p>特色を確認したら、Goose サンプル探訪の実コードへ進みます。ここから公式サンプル（Apache-2.0、コミット固定）をそのまま読みます。</p>
       </div>
       <div id="sample-grid" class="grid-3" aria-live="polite">
         <p class="empty">サンプルを読み込んでいます…</p>

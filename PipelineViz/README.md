@@ -4,7 +4,7 @@
 
 Pipeline Viz は、**Goose によるデータ処理工程の「見える化」**を主題に、実行時メトリクスと **oh-my-mermaid** の Perspective 構造を接合し、データ処理パイプラインの「流れ」と「健康状態」を一枚のダッシュボードで可視化する試作プロジェクトです。静的なアーキテクチャ図を、実行状態を反映するライブ・ビューに変えることを目指しています。
 
-> **既定のパイプライン `goose-etl` は REAL MODE です。** 同梱の `src/`（Goose 実装）を Goose v2026.4 で実行して生成した `viewer/data/goose-metrics.json` を表示し、スナップショットの `source: "goose"` を確認して REAL MODE バッジを出します。`etl-main` / `etl-reporting` はサンプル JSON のデモモードです。生成コードと再生成手順はこのブランチに同梱しています（`scripts/build.sh`）。ただし公開サイトで Goose がライブ実行されるわけではありません。
+> **既定のパイプライン `goose-etl` は REAL MODE です。** 同梱の `src/`（Goose 実装）を Goose v2026.4 で実行して生成した `viewer/data/goose-metrics.json` を表示し、スナップショットの `source: "goose"` を確認して REAL MODE バッジを出します。`etl-main` / `etl-reporting` はサンプル JSON のデモモードです。生成コードと再生成手順はこのブランチに同梱しています（`scripts/build.sh`）。ただし公開サイトは Goose をライブ実行しません。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../LICENSE)
 [![Version](https://img.shields.io/badge/version-v0.1.0-blue.svg)](https://github.com/watanabe3tipapa/goose-sandbox)
@@ -19,7 +19,7 @@ Pipeline Viz は、**Goose によるデータ処理工程の「見える化」**
 
 パイプラインは、ステップが増えるほど「いま何が起きているか」を把握するコストが急増します。ログを追い、メトリクスを別画面で確認し、構成図と突き合わせる——この分断を減らすために、Pipeline Viz は **構造（ダイアグラム）と状態（メトリクス）を同じ枠組みで扱います**。
 
-`goose-sandbox` リポジトリ内の `PipelineViz/` に配置された、Goose と oh-my-mermaid を組み合わせたダッシュボードの **静的プロトタイプ** です。バックエンドを持たず、ブラウザだけで動作します。`meta.yaml` と JSON スナップショットを差し替えることで、任意のパイプライン状態を表示できます。
+`goose-sandbox` リポジトリ内の `PipelineViz/` に配置した、Goose と oh-my-mermaid を組み合わせたダッシュボードの **静的プロトタイプ** です。バックエンドを持たず、ブラウザだけで動作します。ビューアは `meta.yaml` と JSON スナップショットを差し替えることで任意のパイプライン状態を表示します。
 
 - ランディングページ: [https://watanabe3tipapa.github.io/goose-sandbox/PipelineViz/](https://watanabe3tipapa.github.io/goose-sandbox/PipelineViz/)
 - ダッシュボード: [https://watanabe3tipapa.github.io/goose-sandbox/PipelineViz/viewer/](https://watanabe3tipapa.github.io/goose-sandbox/PipelineViz/viewer/)
@@ -58,13 +58,13 @@ Pipeline Viz は、**Goose によるデータ処理工程の「見える化」**
 
 ### ダッシュボード
 
-`viewer/` を開くと、既定の `goose-etl` が読み込まれ、Goose が生成したスナップショットを REAL MODE で表示します。デモに切り替えるには、サイドバーのセレクタで `ETL 本流` または `日次レポート` を選びます。
+`viewer/` を開くと、ビューアは既定の `goose-etl` を読み込み、Goose が生成したスナップショットを REAL MODE で表示します。デモに切り替えるには、サイドバーのセレクタで `ETL 本流` または `日次レポート` を選びます。
 
 ```text
 https://watanabe3tipapa.github.io/goose-sandbox/PipelineViz/viewer/
 ```
 
-表示状態を URL で固定できます。
+表示状態を URL で固定します。
 
 ```text
 ?persp=performance-metrics     # 時系列指標を開く
@@ -96,11 +96,11 @@ python3 -m http.server 8000
 - PipelineViz LP: `http://localhost:8000/PipelineViz/`
 - ダッシュボード: `http://localhost:8000/PipelineViz/viewer/`
 
-サーバーなしで `PipelineViz/viewer/index.html` を直接開いた場合も、埋め込みサンプルで動作します（`meta.yaml` と JSON は取得できず、既定値と埋め込みの ETL サンプルが使われます）。
+サーバーなしで `PipelineViz/viewer/index.html` を直接開いた場合も、ビューアは埋め込みサンプルで動作します（ビューアは `meta.yaml` と JSON を取得できず、既定値と埋め込みの ETL サンプルを使います）。
 
 ### テスト
 
-データ層（YAML パーサー・設定解決・スキーマ検証）は Node.js の組み込みテストランナーで確認できます。
+データ層（YAML パーサー・設定解決・スキーマ検証）は Node.js の組み込みテストランナーで確認します。
 
 ```sh
 node --test PipelineViz/viewer/lib/data-source.test.js
@@ -145,8 +145,8 @@ Colab 向けノートブック [`PipelineViz/colab/goose-etl.ipynb`](colab/goose
 - Goose は検証済みの v2026.4 に固定しています（最新版での動作は未確認）。
 - Linux 配布物の構成は確認済みですが、このノートブックの Colab ランタイムでの実行は未確認です。失敗時は環境チェックセルの出力で箇所が分かるようになっています。
 - Colab の出力はセッション内の一時ファイルです。ダッシュボードへ反映するには生成 JSON を `viewer/data/goose-metrics.json` としてリポジトリに取り込みます。
-- ノートブック末尾の付録セルで、Colab VM の中身（OS・CPU・メモリ・ディスク・GPU・ツールチェーン・主要パッケージ・ファイルシステム・プロセス・環境変数）を点検できます。環境変数の秘密情報を含みそうなキーはマスクされますが、ホスト名や公開 IP などはセッションを特定しうるため、結果を共有する場合は確認してください。
-- **「できる」けれども「やってはいけないこと」**: 技術的には、1つの VM を点検し、Goose を実行し、共有可能な報告 JSON を出す「ノードエージェント」の試作ができます（`PipelineViz/colab/node_agent.py`、ノートブック第7節）。しかし Colab の無料ランタイムを分散コンピューティング・ワーカー、Web サービス、SSH 常駐サーバーとして運用することは公式 FAQ で禁止されています（https://research.google.com/colaboratory/faq.html）。本ノートは対話セッション内の試作・点検として紹介するもので、実働の Edge Platform では同じエージェントを自前で管理する VM で動かす設計にします。
+- ノートブック末尾の付録セルで、Colab VM の中身（OS・CPU・メモリ・ディスク・GPU・ツールチェーン・主要パッケージ・ファイルシステム・プロセス・環境変数）を点検します。エージェントは秘密情報を含みそうなキーをマスクしますが、ホスト名や公開 IP などはセッションを特定しうるため、結果を共有する場合は確認してください。
+- **「できる」けれども「やってはいけないこと」**: 技術的には、1つの VM を点検し、Goose を実行し、共有可能な報告 JSON を出す「ノードエージェント」を試作します（`PipelineViz/colab/node_agent.py`、ノートブック第7節）。しかし Colab の無料ランタイムを分散コンピューティング・ワーカー、Web サービス、SSH 常駐サーバーとして運用することを公式 FAQ は禁じます（https://research.google.com/colaboratory/faq.html）。本ノートは対話セッション内の試作・点検として紹介するもので、実働の Edge Platform では同じエージェントを自前で管理する VM で動かす設計にします。
 
 試し方は2つに分けて考えます。
 
@@ -173,7 +173,7 @@ OrbStack の Linux VM を使う場合は `orb create ubuntu:24.04 my-node` で V
 
 ### 自分のデータに差し替える
 
-表示設定は `PipelineViz/.omm/data-pipeline/meta.yaml`、スナップショットは `PipelineViz/viewer/data/*.json` にあります。ビューアは起動時に `meta.yaml` を読み、`pipelines[]` の `metrics_url` を解決して JSON を取得します。取得に失敗した場合は `viewer/index.html` 内の `FALLBACK_SNAPSHOT`（ETL 本流の埋め込みサンプル）が使われます。
+表示設定は `PipelineViz/.omm/data-pipeline/meta.yaml`、スナップショットは `PipelineViz/viewer/data/*.json` にあります。ビューアは起動時に `meta.yaml` を読み、`pipelines[]` の `metrics_url` を解決して JSON を取得します。取得に失敗した場合はビューアが `viewer/index.html` 内の `FALLBACK_SNAPSHOT`（ETL 本流の埋め込みサンプル）を使います。
 
 ```yaml
 updated: 2026-11-26T01:12:33Z
@@ -220,13 +220,13 @@ status_map:
 
 #### ポーリングとシミュレーション
 
-`poll_interval_ms` ごとに `metrics_url` を再取得します。内容のハッシュが変わっていれば新しいスナップショットとして反映し、変わっていなければクライアント側で数値を揺らしてライブ感を保ちます。再取得または JSON の解析に 3 回連続で失敗した場合はシミュレーションへ切り替わり、Meta カードに警告が表示されます。`?live=0` を指定すると再取得もシミュレーションも停止します。
+`poll_interval_ms` ごとに `metrics_url` を再取得します。内容のハッシュが変わっていれば新しいスナップショットとして反映し、変わっていなければクライアント側で数値を揺らしてライブ感を保ちます。再取得または JSON の解析に 3 回連続で失敗した場合はシミュレーションへ切り替え、ビューアは Meta カードに警告を表示します。`?live=0` を指定すると再取得もシミュレーションも停止します。
 
-> GitHub Pages や CDN 経由で公開した場合、エッジキャッシュの都合で JSON の更新が反映されるまで時間がかかることがあります。すぐに反映したい場合はキャッシュバスター（`?v=...`）を付けた URL を `meta.yaml` に設定するか、ローカルサーバーで確認してください。
+> GitHub Pages や CDN 経由で公開した場合、エッジキャッシュの都合で JSON の更新反映に時間がかかることがあります。すぐに反映したい場合はキャッシュバスター（`?v=...`）を付けた URL を `meta.yaml` に設定するか、ローカルサーバーで確認してください。
 
 #### スキーマ検証
 
-取得した JSON は表示前に検証され、結果が Meta カードの「データ検証」に表示されます。主なチェック内容は次のとおりです。
+ビューアは取得した JSON を表示前に検証し、結果を Meta カードの「データ検証」に表示します。主なチェック内容は次のとおりです。
 
 - `steps` が配列で 1 件以上あるか、`step_id` が重複していないか
 - 件数・処理時間が数値で、負の値になっていないか
@@ -383,15 +383,15 @@ npm install -g oh-my-mermaid && omm setup
 omm view
 ```
 
-AI コーディングツール内で `/omm-scan` を実行すると、コードベースの解析と `.omm/` の生成が行われます。
+AI コーディングツール内で `/omm-scan` を実行すると、ツールはコードベースを解析し、`.omm/` を生成します。
 
 本プロジェクトでは、oh-my-mermaid の Perspective 構造をダッシュボードのナビゲーションに写像し、`meta.yaml` に `live_metrics_url`、`poll_interval_ms`、`default_pipeline`、`pipelines`、`status_map` を追加する拡張を採用しています。oh-my-mermaid 本体へのパッチは含みません。
 
 ## GitHub Pages
 
-`.github/workflows/pages.yml` が `main` ブランチへの push でリポジトリ全体を GitHub Pages にデプロイします。本プロジェクトは `PipelineViz/` 配下で公開されます。
+`.github/workflows/pages.yml` が `main` ブランチへの push でリポジトリ全体を GitHub Pages にデプロイします。GitHub Pages は本プロジェクトを `PipelineViz/` 配下で公開します。
 
-初回のみ、リポジトリの **Settings → Pages → Build and deployment → Source** を **GitHub Actions** に設定してください。以降は自動で公開されます（Actions タブから `workflow_dispatch` で手動実行も可能）。
+初回のみ、リポジトリの **Settings → Pages → Build and deployment → Source** を **GitHub Actions** に設定してください。以降は GitHub Actions が自動で公開します（Actions タブから `workflow_dispatch` で手動実行します）。
 
 - Sandbox ホーム: [https://watanabe3tipapa.github.io/goose-sandbox/](https://watanabe3tipapa.github.io/goose-sandbox/)
 - PipelineViz: [https://watanabe3tipapa.github.io/goose-sandbox/PipelineViz/](https://watanabe3tipapa.github.io/goose-sandbox/PipelineViz/)

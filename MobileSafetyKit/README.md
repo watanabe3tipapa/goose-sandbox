@@ -42,7 +42,7 @@ Device Scan → Security Check → Privacy Check → Risk Judge
 
 1. **観測** — `navigator.userAgentData`、`navigator.permissions`、`navigator.connection`、`location`、`document.referrerPolicy` などから事実を集めます。
 2. **判定** — 8 つのチェックを重み付き平均し、総合レベルは最も重い状態に合わせます。観測できない項目は `Unknown` としてスコアから除外します。
-3. **可視化** — パイプラインの色・スコア・アラート・対処法を 1 画面にまとめます。結果は JSON で保存できます。
+3. **可視化** — パイプラインの色・スコア・アラート・対処法を 1 画面にまとめます。結果を JSON で保存します。
 
 サーバーもデータベースもビルド手順もありません。GitHub Pages に静的ファイルとして置けます。
 
@@ -67,7 +67,7 @@ Device Scan → Security Check → Privacy Check → Risk Judge
 
 - 各チェックは 0–100 のスコアを持ちます。
 - 総合スコアは、**スコアを持つチェックの重み付き平均**です。
-- `Unknown` のチェックはスコアを持たず、平均から除外されます。
+- `Unknown` のチェックはスコアを持ちません。スコア計算は `Unknown` を平均から除外します。
 - 総合レベルは、**Error → Warning → Healthy の順で最も重い状態**に合わせます。弱点を平均で薄めないための設計です。
 
 ### 状態
@@ -77,13 +77,13 @@ Device Scan → Security Check → Privacy Check → Risk Judge
 | **Healthy** | OS / ブラウザが更新目安を満たす、HTTPS、主要な権限が未許可 | ミント色 |
 | **Warning** | OS / ブラウザの更新推奨、位置情報・カメラ・マイクの許可、低速回線 | 琥珀色 |
 | **Error** | HTTP 通信、サポートが古い OS / ブラウザ、`unsafe-url` の Referrer-Policy | 赤色 |
-| **Unknown** | 画面ロック、UA が固定された macOS、Permissions API 非対応 など | 灰色・スコア除外 |
+| **Unknown** | 画面ロック、UA を固定した macOS、Permissions API 非対応 など | 灰色・スコア除外 |
 
 `Unknown` は「安全」でも「危険」でもありません。観測できないものを Healthy に丸めないための状態です。
 
 ### サポート表
 
-OS / ブラウザの更新目安は、`viewer/lib/scanner.js` の `OS_SUPPORT` / `BROWSER_SUPPORT` にあります。**2026-10 時点の静的なスナップショット**で、自動更新はされません。実運用では定期的に更新してください。
+OS / ブラウザの更新目安は、`viewer/lib/scanner.js` の `OS_SUPPORT` / `BROWSER_SUPPORT` にあります。**2026-10 時点の静的なスナップショット**です。コードは自動更新しません。実運用では定期的に更新してください。
 
 ```js
 const OS_SUPPORT = {
@@ -112,7 +112,7 @@ python3 -m http.server 8000
 http://localhost:8000/MobileSafetyKit/viewer/?demo=1
 ```
 
-iPhone / iOS 16 / Safari 16.6 / 3g 回線を模した合成データで、Warning と Unknown の表示を確認できます。
+iPhone / iOS 16 / Safari 16.6 / 3G 回線を模した合成データで、Warning と Unknown の表示を確認します。
 
 ### 3. 判定ロジックをテストする
 
@@ -201,7 +201,7 @@ node MobileSafetyKit/tools/build-demo-report.js
 | `alerts` | Error / Warning をスコア順に並べたもの |
 | `facts` | 表示用に要約した観測事実（UA を含む） |
 
-レポートは端末内で生成され、自動送信はしません。JSON エクスポートだけが外部への持ち出し経路です。
+端末内でレポートを生成し、自動送信はしません。JSON エクスポートだけを外部への持ち出し経路とします。
 
 ## テスト
 
@@ -249,7 +249,7 @@ MobileSafetyKit/
 - ウイルススキャンやマルウェア検知ではありません。設定と露出の点検を行うプロトタイプです。
 - 画面ロック、公衆 Wi-Fi の安全性、第三者の Cookie 可否などは Web から判定できません。ガイドまたは `Unknown` として扱います。
 - `Permissions API` の対応状況はブラウザによって異なります。カメラ・マイクが `Unknown` になる場合があります。
-- macOS の Safari は UA のバージョンが 10.15 に固定されるため、OS バージョンは `Unknown` になります。
+- macOS の Safari は UA のバージョンを 10.15 に固定するため、OS バージョンは `Unknown` になります。
 - サポート表は 2026-10 時点の目安です。実際のサポート期限は各ベンダーの発表を確認してください。
 - 公開デモの端末名・OS・権限状態・接続先はすべて合成値です。
 

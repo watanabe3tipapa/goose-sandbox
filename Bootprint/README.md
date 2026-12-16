@@ -69,7 +69,7 @@ python3 -m http.server 8000
 - Bootprint LP: `http://localhost:8000/Bootprint/`
 - ビューア: `http://localhost:8000/Bootprint/viewer/`
 
-`file://` では `fetch` が拒否されるため、必ず静的サーバー経由で開いてください。
+`file://` ではブラウザが `fetch` を拒否するため、必ず静的サーバー経由で開いてください。
 
 ### 2. 実データを取る
 
@@ -93,7 +93,7 @@ python3 Bootprint/tools/collect_launch_jobs.py --no-codesign
 http://localhost:8000/Bootprint/viewer/
 ```
 
-別のファイルを使う場合は `?data=` / `?baseline=` を指定します。ファイル名は `[A-Za-z0-9][A-Za-z0-9._-]*.json` に限定されます。
+別のファイルを使う場合は `?data=` / `?baseline=` を指定します。ビューアはファイル名を `[A-Za-z0-9][A-Za-z0-9._-]*.json` に限定します。
 
 ```text
 ...viewer/?data=jobs_snapshot.json&baseline=jobs_baseline.json
@@ -110,12 +110,12 @@ http://localhost:8000/Bootprint/viewer/
 | `未署名` / `差分` | 未署名ジョブ、前回から変化したジョブだけを表示 |
 | 検索欄 | label / program / Team ID / 理由を横断検索（`/` でフォーカス） |
 | アラート行 | 該当カードへ移動し、インスペクタで理由を確認 |
-| 差分の行 | 新規・変更・削除されたジョブを選択 |
+| 差分の行 | 新規・変更・削除の対象ジョブを選択 |
 | 24h リボンの行 | 該当ジョブを選択 |
 | `Esc` | 選択を解除 |
 | `r` | スナップショットを再読込 |
 
-`LIVE` は 30 秒ごとに JSON を再取得します（静的デモでは表示時刻が更新されるだけです）。
+`LIVE` は 30 秒ごとに JSON を再取得します（静的デモでは表示時刻を更新するだけです）。
 
 ### URL パラメータ
 
@@ -177,7 +177,7 @@ http://localhost:8000/Bootprint/viewer/
 ```
 
 - `domain` は launchd のドメイン（`system` / `gui/UID` / `user/UID`）、`lane` は plist の配置場所（`system` / `global` / `gui` / `user`）です。同じ label でも配置が違えば別ジョブとして扱います。
-- 差分のキーは PID ではなく **`domain:label`**。再起動で PID が変わっても同一ジョブとして比較できます。
+- 差分のキーは PID ではなく **`domain:label`** です。再起動で PID が変わっても同一ジョブとして比較します。
 - `signed` は `true` / `false` / `null`（未確認）。`codesign` の権限や実行ファイルの有無で `null` になります。
 - 保存するのは事実だけです。状態・スコア・ベンダー・レーン内の並びはブラウザ側で計算します。
 
