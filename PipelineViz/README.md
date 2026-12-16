@@ -160,6 +160,7 @@ scripts/verify.sh PipelineViz/out/metrics.json
 - [x] ダッシュボードで「REAL MODE」として表示できる（`main` の `10744e9` で反映）
 - [x] `main` の README 実装状態マトリクスを更新する
 - [x] Goose ソースを `main` へ同梱し、LP「Goose で作ったもの」に陳列する（`main` の `30f9d3a`）
+- [x] Google Colab 用ノートブックを `main` に追加する（`main` の `ee512ea`、Colab ランタイムでの実行は未確認）
 
 ## ドキュメント
 
