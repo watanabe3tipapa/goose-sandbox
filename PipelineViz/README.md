@@ -143,7 +143,7 @@ GOOSE=/path/to/goose scripts/build.sh PipelineViz/viewer/data/goose-metrics.json
 Colab 向けノートブック [`PipelineViz/colab/goose-etl.ipynb`](colab/goose-etl.ipynb)（[Open in Colab](https://colab.research.google.com/github/watanabe3tipapa/goose-sandbox/blob/main/PipelineViz/colab/goose-etl.ipynb)）を用意しています。環境チェック→ヘッダー確認（必要時のみ `libc6-dev` と `gcc` 追加）→Goose v2026.6 Linux x64 の入手→リポジトリの clone→`scripts/build.sh` 実行（node が無い環境では nodejs 追加）→生成物の表示、という順に進みます。
 
 - Goose は v2026.6 に固定しています。macOS arm64 と Linux x64 の両方で本リポジトリのコードの動作を確認済みです。
-- このノートブック自体は実際の Colab ランタイムでは未実行です。代わりに、同一セル群をクリーンな Linux x64 環境（Ubuntu 24.04 コンテナ）で全て実行し、最後まで通ることを確認済みです（2026-12-16）。Colab 固有の差異は環境チェックと自動修復（gcc / nodejs 追加）のセルで吸収する設計にしています。
+- Colab での試用は行いません（方針）。代わりに、同一セル群をクリーンな Linux x64 環境（Ubuntu 24.04 コンテナ）で全て実行し、最後まで通ることを確認済みです（2026-12-16）。Colab 固有の差異は環境チェックと自動修復（gcc / nodejs 追加）のセルで吸収する設計にしています。
 - Colab の出力はセッション内の一時ファイルです。ダッシュボードへ反映するには生成 JSON を `viewer/data/goose-metrics.json` としてリポジトリに取り込みます。
 - ノートブック末尾の付録セルで、Colab VM の中身（OS・CPU・メモリ・ディスク・GPU・ツールチェーン・主要パッケージ・ファイルシステム・プロセス・環境変数）を点検します。エージェントは秘密情報を含みそうなキーをマスクしますが、ホスト名や公開 IP などはセッションを特定しうるため、結果を共有する場合は確認してください。
 - **「できる」けれども「やってはいけないこと」**: 技術的には、1つの VM を点検し、Goose を実行し、共有可能な報告 JSON を出す「ノードエージェント」を試作します（`PipelineViz/colab/node_agent.py`、ノートブック第7節）。しかし Colab の無料ランタイムを分散コンピューティング・ワーカー、Web サービス、SSH 常駐サーバーとして運用することを公式 FAQ は禁じます（https://research.google.com/colaboratory/faq.html）。本ノートは対話セッション内の試作・点検として紹介するもので、実働の Edge Platform では同じエージェントを自前で管理する VM で動かす設計にします。
