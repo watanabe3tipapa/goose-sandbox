@@ -445,7 +445,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 
     <section id="goose-implementation" aria-labelledby="goose-implementation-heading">
       <h2 id="goose-implementation-heading">Goose で作ったもの</h2>
-      <p class="intro">ダッシュボードの既定パイプライン <code>goose-etl</code> は、同梱の Goose 実装 <code>src/</code> を Goose v2026.6 で実行して生成したスナップショットです。 生成元コード、入力、生成結果をここに陳列します。公開サイト自体は静的配信で、 Goose プロセスをライブ実行するわけではありません。再生成すると件数・隔離・エラーは 再現し、<code>timestamp</code> と処理時間だけが変わります。</p>
+      <p class="intro">ダッシュボードの既定パイプライン <code>goose-etl</code> は、同梱の Goose 実装 <code>src/</code> を Goose v2026.6 で実行して生成したスナップショットです。生成元コード、入力、生成結果をここに陳列します。公開サイト自体は静的配信で、Goose プロセスをライブ実行するわけではありません。再生成すると件数・隔離・エラーは 再現し、<code>timestamp</code> と処理時間だけが変わります。</p>
 
       <h3 style="margin-top:22px;">どんなふうに Goose を用いるのか — 入力から表示まで</h3>
       <pre><code>CSV ──goose run──▶ Goose ETL（済むのは生成まで）
@@ -538,7 +538,7 @@ errors: row has fewer than three fields ×1 / amount is not a number ×1 / amoun
       <p class="intro">
         <a href="viewer/?pipeline=goose-etl">REAL MODE でダッシュボードを開く</a> / <a href="../scripts/build.sh">scripts/build.sh</a> / <a href="../scripts/verify.sh">scripts/verify.sh</a>
       </p>
-      <p class="intro">Google Colab でも同じ流れを試します: <a href="https://colab.research.google.com/github/watanabe3tipapa/goose-sandbox/blob/main/PipelineViz/colab/goose-etl.ipynb">Open in Colab</a> / <a href="colab/goose-etl.ipynb">goose-etl.ipynb</a>。 Goose は v2026.6（Linux x64 と macOS arm64 で検証済み）に固定し、環境チェックとヘッダー確認のセルを含みます。末尾の付録では、Colab VM の中身（OS・CPU・GPU・ツールチェーン・環境変数など）を点検します。技術的には1つの VM をエッジノードとして点検・実行・報告するところまで行えますが、Colab の無料ランタイムを分散ワーカーや Web サービスとして運用することは規約が禁じているため、これは「できる」けれども「やってはいけないこと」として紹介します（本ノートは対話セッション内の試作、実働は自前の VM を想定）。 自分の環境で試す場合は Colab の代わりに Docker / OrbStack VM で同じ <code>node_agent.py</code> を実行します（手順はノートと README）。Apple Silicon の OrbStack では Linux が arm64 既定のため、Goose の linux-x64 には amd64 エミュレーションかホスト macOS 版 Goose を使います。</p>
+      <p class="intro">Google Colab でも同じ流れを試します: <a href="https://colab.research.google.com/github/watanabe3tipapa/goose-sandbox/blob/main/PipelineViz/colab/goose-etl.ipynb">Open in Colab</a> / <a href="colab/goose-etl.ipynb">goose-etl.ipynb</a>。Goose は v2026.6（Linux x64 と macOS arm64 で検証済み）に固定し、環境チェックとヘッダー確認のセルを含みます。末尾の付録では、Colab VM の中身（OS・CPU・GPU・ツールチェーン・環境変数など）を点検します。技術的には1つの VM をエッジノードとして点検・実行・報告するところまで行えますが、Colab の無料ランタイムを分散ワーカーや Web サービスとして運用することは規約が禁じているため、これは「できる」けれども「やってはいけないこと」として紹介します（本ノートは対話セッション内の試作、実働は自前の VM を想定）。自分の環境で試す場合は Colab の代わりに Docker / OrbStack VM で同じ <code>node_agent.py</code> を実行します（手順はノートと README）。Apple Silicon の OrbStack では Linux が arm64 既定のため、Goose の linux-x64 には amd64 エミュレーションかホスト macOS 版 Goose を使います。</p>
     </section>
 
     <section id="features" aria-labelledby="features-heading">
