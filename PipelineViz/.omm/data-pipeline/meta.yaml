@@ -1,7 +1,7 @@
 # Pipeline Viz runtime config
 # - paths are resolved relative to this file
 # - prev_diagram is kept for oh-my-mermaid compatibility (not used by the viewer)
-updated: 2026-11-26T01:12:33Z
+updated: 2026-12-16T02:16:44Z
 git_commit: goose@bc39953
 live_metrics_url: ../../viewer/data/metrics.json
 poll_interval_ms: 2500

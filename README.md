@@ -34,7 +34,7 @@ Goose ソースは `main` にも同梱し、`scripts/build.sh` でローカル�
 
 同梱した Goose 実装で生成したメトリクスと oh-my-mermaid の Perspective 構造を接合し、データ処理パイプラインの「流れ」と「健康状態」を可視化する静的プロトタイプです。
 
-> **既定の `goose-etl` は REAL MODE、`etl-main` / `etl-reporting` はデモモードです。** REAL MODE が表示するのは、同梱の `PipelineViz/src/` を Goose v2026.4 で実行して生成した `viewer/data/goose-metrics.json` です。ソースはこのブランチから再生成しますが、公開サイトは Goose ランタイムへライブ接続しません。
+> **既定の `goose-etl` は REAL MODE、`etl-main` / `etl-reporting` はデモモードです。** REAL MODE が表示するのは、同梱の `PipelineViz/src/` を Goose v2026.6 で実行して生成した `viewer/data/goose-metrics.json` です。ソースはこのブランチから再生成しますが、公開サイトは Goose ランタイムへライブ接続しません。
 
 - LP: [https://watanabe3tipapa.github.io/goose-sandbox/PipelineViz/](https://watanabe3tipapa.github.io/goose-sandbox/PipelineViz/)
 - Dashboard: [https://watanabe3tipapa.github.io/goose-sandbox/PipelineViz/viewer/](https://watanabe3tipapa.github.io/goose-sandbox/PipelineViz/viewer/)
@@ -107,10 +107,10 @@ macOS の launchd ジョブを 4 つの配置レーンとベンダーで読み�
 | サンプル JSON / クライアント側シミュレーション | 実装済み | 対象外 | `viewer/data/*.json` |
 | Goose ETL（Extract → Transform → Load） | 実装済み（同梱） | 実装済み | `PipelineViz/src/` |
 | `StepMetrics` / `PipelineSnapshot` | 実装済み（同梱） | 実装済み | `PipelineViz/src/metrics.goose` |
-| `metrics.json` の生成 | 検証済み（`scripts/build.sh` で再生成可） | 検証済み | Goose v2026.4 で実行 |
+| `metrics.json` の生成 | 検証済み（`scripts/build.sh` で再生成可） | 検証済み | Goose v2026.6 で実行 |
 | スキーマ検証 | 実装済み（閲覧時） | 実装済み（生成後） | `data-source.js` / `verify.sh` |
 | ダッシュボードの REAL MODE 表示 | 実装済み（静的スナップショット） | 対象外 | `source: "goose"` で判定 |
-| oh-my-mermaid CLI 連携 | 手書き `.omm/` | 調査のみ | CLI 未導入 |
+| oh-my-mermaid CLI 連携 | 手書き `.omm/`（CLI 検証済み） | 検証済み | `omm list/status/validate/view` を実地確認 |
 
 「実装済み」はコードが存在することを、「検証済み」は実際に実行して確認したことを指します。`main` の REAL MODE は同梱ソースで生成した JSON の静的スナップショットで、ライブ接続ではありません。スナップショットを更新するには、Goose コンパイラを用意して `scripts/build.sh PipelineViz/viewer/data/goose-metrics.json` を実行し、結果を検証したうえで差し替えます。
 

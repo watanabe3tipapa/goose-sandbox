@@ -4,7 +4,7 @@
 
 Pipeline Viz は、**Goose によるデータ処理工程の「見える化」**を主題に、実行時メトリクスと **oh-my-mermaid** の Perspective 構造を接合し、データ処理パイプラインの「流れ」と「健康状態」を一枚のダッシュボードで可視化する試作プロジェクトです。静的なアーキテクチャ図を、実行状態を反映するライブ・ビューに変えることを目指しています。
 
-> **既定のパイプライン `goose-etl` は REAL MODE です。** 同梱の `src/`（Goose 実装）を Goose v2026.4 で実行して生成した `viewer/data/goose-metrics.json` を表示し、スナップショットの `source: "goose"` を確認して REAL MODE バッジを出します。`etl-main` / `etl-reporting` はサンプル JSON のデモモードです。生成コードと再生成手順はこのブランチに同梱しています（`scripts/build.sh`）。ただし公開サイトは Goose をライブ実行しません。
+> **既定のパイプライン `goose-etl` は REAL MODE です。** 同梱の `src/`（Goose 実装）を Goose v2026.6 で実行して生成した `viewer/data/goose-metrics.json` を表示し、スナップショットの `source: "goose"` を確認して REAL MODE バッジを出します。`etl-main` / `etl-reporting` はサンプル JSON のデモモードです。生成コードと再生成手順はこのブランチに同梱しています（`scripts/build.sh`）。ただし公開サイトは Goose をライブ実行しません。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../LICENSE)
 [![Version](https://img.shields.io/badge/version-v0.1.0-blue.svg)](https://github.com/watanabe3tipapa/goose-sandbox)
@@ -140,10 +140,10 @@ GOOSE=/path/to/goose scripts/build.sh PipelineViz/viewer/data/goose-metrics.json
 
 #### Google Colab で実行する
 
-Colab 向けノートブック [`PipelineViz/colab/goose-etl.ipynb`](colab/goose-etl.ipynb)（[Open in Colab](https://colab.research.google.com/github/watanabe3tipapa/goose-sandbox/blob/main/PipelineViz/colab/goose-etl.ipynb)）を用意しています。環境チェック→ヘッダー確認（必要時のみ `libc6-dev` 追加）→Goose v2026.4 Linux x64 の入手→リポジトリの clone→`scripts/build.sh` 実行→生成物の表示、という順に進みます。
+Colab 向けノートブック [`PipelineViz/colab/goose-etl.ipynb`](colab/goose-etl.ipynb)（[Open in Colab](https://colab.research.google.com/github/watanabe3tipapa/goose-sandbox/blob/main/PipelineViz/colab/goose-etl.ipynb)）を用意しています。環境チェック→ヘッダー確認（必要時のみ `libc6-dev` と `gcc` 追加）→Goose v2026.6 Linux x64 の入手→リポジトリの clone→`scripts/build.sh` 実行（node が無い環境では nodejs 追加）→生成物の表示、という順に進みます。
 
-- Goose は検証済みの v2026.4 に固定しています（最新版での動作は未確認）。
-- Linux 配布物の構成は確認済みですが、このノートブックの Colab ランタイムでの実行は未確認です。失敗時は環境チェックセルの出力で箇所が分かるようになっています。
+- Goose は v2026.6 に固定しています。macOS arm64 と Linux x64 の両方で本リポジトリのコードの動作を確認済みです。
+- このノートブック自体は実際の Colab ランタイムでは未実行です。代わりに、同一セル群をクリーンな Linux x64 環境（Ubuntu 24.04 コンテナ）で全て実行し、最後まで通ることを確認済みです（2026-12-16）。Colab 固有の差異は環境チェックと自動修復（gcc / nodejs 追加）のセルで吸収する設計にしています。
 - Colab の出力はセッション内の一時ファイルです。ダッシュボードへ反映するには生成 JSON を `viewer/data/goose-metrics.json` としてリポジトリに取り込みます。
 - ノートブック末尾の付録セルで、Colab VM の中身（OS・CPU・メモリ・ディスク・GPU・ツールチェーン・主要パッケージ・ファイルシステム・プロセス・環境変数）を点検します。エージェントは秘密情報を含みそうなキーをマスクしますが、ホスト名や公開 IP などはセッションを特定しうるため、結果を共有する場合は確認してください。
 - **「できる」けれども「やってはいけないこと」**: 技術的には、1つの VM を点検し、Goose を実行し、共有可能な報告 JSON を出す「ノードエージェント」を試作します（`PipelineViz/colab/node_agent.py`、ノートブック第7節）。しかし Colab の無料ランタイムを分散コンピューティング・ワーカー、Web サービス、SSH 常駐サーバーとして運用することを公式 FAQ は禁じます（https://research.google.com/colaboratory/faq.html）。本ノートは対話セッション内の試作・点検として紹介するもので、実働の Edge Platform では同じエージェントを自前で管理する VM で動かす設計にします。
@@ -160,23 +160,23 @@ Colab 向けノートブック [`PipelineViz/colab/goose-etl.ipynb`](colab/goose
 
 ```sh
 docker run --rm -it -v "$PWD":/work -w /work --platform linux/amd64 ubuntu:24.04 bash -lc '
-  apt-get update -qq && apt-get install -y -qq python3 git libc6-dev ca-certificates curl
-  curl -fsSL -O https://github.com/aardappel/goose/releases/download/v2026.4/goose-v2026.4-linux-x64.tar.gz
-  tar xzf goose-v2026.4-linux-x64.tar.gz
-  python3 PipelineViz/colab/node_agent.py --goose "$PWD/goose-v2026.4-linux-x64/goose" --name my-node-1
+  apt-get update -qq && apt-get install -y -qq python3 git libc6-dev gcc nodejs ca-certificates curl
+  curl -fsSL -O https://github.com/aardappel/goose/releases/download/v2026.6/goose-v2026.6-linux-x64.tar.gz
+  tar xzf goose-v2026.6-linux-x64.tar.gz
+  python3 PipelineViz/colab/node_agent.py --goose "$PWD/goose-v2026.6-linux-x64/goose" --name my-node-1
 '
 ```
 
 OrbStack の Linux VM を使う場合は `orb create ubuntu:24.04 my-node` で VM を作り、その中でクローンして同じ手順を実行します。
 
-**アーキテクチャの注意**: Goose の Linux 配布物は x64 です。Apple Silicon 上の OrbStack の Linux は既定で arm64 のため、そのままでは実行できません（`uname -m` で確認）。Docker では `--platform linux/amd64` のエミュレーション経由にするか、ホスト macOS で `macos-arm64` 版 Goose を使って `node_agent.py` を直接実行してください。ホスト macOS + macos-arm64 版でのエージェント実行は検証済みです。Docker の amd64 エミュレーション経由の実行はこの環境では未完了のため未検証です。
+**アーキテクチャの注意**: Goose の Linux 配布物は x64 です。Apple Silicon 上の OrbStack の Linux は既定で arm64 のため、そのままでは実行できません（`uname -m` で確認）。Docker では `--platform linux/amd64` のエミュレーション経由にするか、ホスト macOS で `macos-arm64` 版 Goose を使って `node_agent.py` を直接実行してください。ホスト macOS + macos-arm64 版でのエージェント実行は検証済みです。Docker の amd64 エミュレーション経由でも、ノートブック全セルとエージェントの実行を確認済みです（2026-12-16、OrbStack 上の linux/amd64 Ubuntu 24.04 コンテナで検証。検証で `gcc` と `nodejs` の自動追加が必要なことも分かり、ノートブック側を修正済みです）。
 
 ### 自分のデータに差し替える
 
 表示設定は `PipelineViz/.omm/data-pipeline/meta.yaml`、スナップショットは `PipelineViz/viewer/data/*.json` にあります。ビューアは起動時に `meta.yaml` を読み、`pipelines[]` の `metrics_url` を解決して JSON を取得します。取得に失敗した場合はビューアが `viewer/index.html` 内の `FALLBACK_SNAPSHOT`（ETL 本流の埋め込みサンプル）を使います。
 
 ```yaml
-updated: 2026-11-26T01:12:33Z
+updated: 2026-12-16T02:16:44Z
 git_commit: goose@bc39953
 live_metrics_url: ../../viewer/data/metrics.json
 poll_interval_ms: 2500
@@ -385,6 +385,15 @@ omm view
 
 AI コーディングツール内で `/omm-scan` を実行すると、ツールはコードベースを解析し、`.omm/` を生成します。
 
+**CLI の実地検証（2026-12-16）**: npm の `oh-my-mermaid`（0.2.0、bin `omm`）を一時ディレクトリに導入し、リポジトリのコピーで確認しました。
+
+- `omm list` / `omm status`: `PipelineViz/` で実行すると `data-pipeline` の1 Perspective を読み込みます（`config.yaml` が定義する4 Perspective のうち、ディレクトリがあるのはこの1つです）。リポジトリルートでは `.omm/` が無いため何も見つかりません。
+- `omm validate`: エラー1件（`diagram.mmd` が参照する `@error-handler` に対応する要素が無い）と警告6件（`healthy` / `warning` / `error` の classDef 名と色が oh-my-mermaid の標準規約と異なる）が出ます。本プロジェクトのダッシュボードはビューア独自のステータス色（`meta.yaml` の `status_map`）を使うため、標準規約へ寄せると表示が変わります。そのため現状は、検証指摘を承知の上で手書きの `.omm/` を維持します。
+- `omm view`: ビューアが起動し HTTP 200 を返すことを確認しました。
+- `omm setup --list`: 検出されるプラットフォームは Claude Code と Cursor（いずれも未設定）で、Codex / OpenClaw / Antigravity は未導入でした。OpenCode は対応プラットフォームに含まれていないため、`/omm-scan` スキル（Claude Code 向け）をこの環境へ登録して再生成することはできません。再生成に相当するスキャンは手書きの `.omm/` が担っています。
+
+結論として、CLI は閲覧と検証の道具として使えますが、生成の自動化はこの環境では完結しないため、`.omm/` は引き続き手書きで管理します。
+
 本プロジェクトでは、oh-my-mermaid の Perspective 構造をダッシュボードのナビゲーションに写像し、`meta.yaml` に `live_metrics_url`、`poll_interval_ms`、`default_pipeline`、`pipelines`、`status_map` を追加する拡張を採用しています。oh-my-mermaid 本体へのパッチは含みません。
 
 ## GitHub Pages
@@ -405,9 +414,9 @@ AI コーディングツール内で `/omm-scan` を実行すると、ツール�
 | ダッシュボード UI / 4 Perspective | 実装済み（REAL + デモ） | 対象外 |
 | サンプル JSON / クライアント側シミュレーション | 実装済み | 対象外 |
 | Goose ETL / `StepMetrics` / `PipelineSnapshot` | 実装済み（同梱） | 実装済み |
-| `metrics.json` の生成 | 検証済み（`scripts/build.sh` で再生成可） | Goose v2026.4 で検証済み |
+| `metrics.json` の生成 | 検証済み（`scripts/build.sh` で再生成可） | Goose v2026.6 で検証済み |
 | ダッシュボードの REAL MODE 表示 | 実装済み（静的スナップショット） | 対象外 |
-| oh-my-mermaid CLI 連携 | 手書き `.omm/` | 調査のみ（CLI 未導入） |
+| oh-my-mermaid CLI 連携 | 手書き `.omm/`（CLI 検証済み） | 検証済み | `omm list/status/validate/view` を実地確認 |
 
 Goose ソース（`src/main.goose` / `pipeline.goose` / `metrics.goose`）と検証スクリプト（`scripts/build.sh` / `verify.sh`）はこのブランチに同梱しています。`main` の REAL MODE はそのソースで生成した JSON の静的スナップショットで、ライブ接続ではありません。スナップショットを更新するには Goose コンパイラを用意し、`GOOSE=/path/to/goose scripts/build.sh PipelineViz/viewer/data/goose-metrics.json` で再生成・検証してから差し替えます（`goose-metrics-prev.json` は Diff 用の前回スナップショットとして別途用意します）。
 
