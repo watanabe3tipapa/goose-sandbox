@@ -1,0 +1,12 @@
+---
+title: "週報サンプル"
+author: "Goose Editor"
+date: "2026-12-16"
+format: "html"
+---
+
+# 週報サンプル
+
+今週は **Editor** の書き出しを検証します。
+
+- Markdown を出力する

@@ -1,0 +1,25 @@
+---
+title: Q1 Report
+theme: report
+data:
+  sales: ./data/sales.csv
+---
+
+::: toc
+:::
+
+# Q1 Results
+
+```stat
+label, value, delta
+Total revenue, $2.06M, +14%
+```
+
+```chart type=line data=sales x=month y=revenue
+# この行はフェンス内なので見出しに数えません
+title="Monthly revenue"
+```
+
+## Summary
+
+- Revenue grew.

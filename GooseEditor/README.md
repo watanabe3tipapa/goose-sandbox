@@ -36,6 +36,7 @@ Markdown エディタは「書く」と「ソースを読む」が分かれが�
 | 複数文書 | 左の一覧で切り替え。ダブルクリックで名前変更、不要な文書は削除 |
 | 検索・置換 | 大文字小文字、正規表現、全角半角の正規化に対応。ヒットをソース上でハイライト |
 | エクスポート | Markdown / HTML / JSON / Quarto / Plain Text を Blob でローカル生成 |
+| Goose mdcheck（オフライン） | 書き出した Markdown / Quarto / MDV を Goose で検査し、概要と構造エラーを JSON 報告 |
 | テーマ | Dark / Light / Sepia。文字サイズは 12〜22px |
 | PWA | manifest + Service Worker。ホーム画面へ追加、オフライン起動 |
 | 入力補助 | Markdown ファイルのドラッグ＆ドロップ、ペーストのプレーンテキスト化 |
@@ -91,20 +92,24 @@ GooseEditor/
 │   ├── logo-mark.png           # ロゴマーク
 │   ├── og-goose-editor.jpg     # OGP 画像
 │   └── editor-preview.webp     # LP 用スクリーンショット
-└── editor/
-    ├── index.html              # エディタ本体
-    ├── app.js                  # UI・同期・保存・検索・エクスポート
-    ├── lib/
-    │   ├── model.js            # Markdown パース / シリアライズ / エクスポート
-    │   └── model.test.js       # 20 テスト
-    ├── manifest.json           # PWA manifest
-    ├── sw.js                   # Service Worker（シェルキャッシュ）
-    ├── icon-192.png
-    ├── icon-512.png
-    ├── icon-maskable-512.png
-    ├── logo-mark.png
-    ├── favicon-64.png
-    └── apple-touch-icon.png
+├── editor/
+│   ├── index.html              # エディタ本体
+│   ├── app.js                  # UI・同期・保存・検索・エクスポート
+│   ├── lib/
+│   │   ├── model.js            # Markdown パース / シリアライズ / エクスポート
+│   │   └── model.test.js       # 20 テスト
+│   ├── manifest.json           # PWA manifest
+│   ├── sw.js                   # Service Worker（シェルキャッシュ）
+│   ├── icon-192.png
+│   ├── icon-512.png
+│   ├── icon-maskable-512.png
+│   ├── logo-mark.png
+│   ├── favicon-64.png
+│   └── apple-touch-icon.png
+└── tools/
+    ├── mdcheck.goose           # Goose 製オフライン検査 CLI
+    ├── verify.sh               # mdcheck の互換性検証
+    └── fixtures/               # .md / .qmd / .mdv の検証用サンプル
 ```
 
 ### モデルの責務
@@ -117,7 +122,20 @@ GooseEditor/
 - `documentToHtml` / `documentToJson` / `documentToQuarto` / `documentToPlain`
 - `findMatches` / `statistics` / `titleOf` / `safeFileName`
 
-UI 側の `app.js` は contenteditable の HTML を Markdown へ変換し、このモデルへ渡します。Goose コンパイラが使える環境では、このモデル層を Goose コアへ差し替える想定です。
+UI 側の `app.js` は contenteditable の HTML を Markdown へ変換し、このモデルへ渡します。ブラウザ内で Goose は実行しません。Goose は書き出し後のオフライン検査を担うコンパニオンとして使います。
+
+### Goose コンパニオン mdcheck
+
+書き出した Markdown（`.md`）、Quarto（`.qmd`）、MDV（`.mdv`）を Goose プログラム `tools/mdcheck.goose` で検査し、見出し概要・基礎統計・構造エラー（フェンス閉じ忘れ、front matter 未閉鎖、`:::` コンテナ未閉鎖）を JSON で報告します。
+
+```sh
+GOOSE=/path/to/goose goose run GooseEditor/tools/mdcheck.goose -- --in doc.md --out report.json
+GOOSE=/path/to/goose GooseEditor/tools/verify.sh   # 互換性検証（.md / .qmd / .mdv / Editor書き出し）
+```
+
+互換性は検証済みです（Goose v2026.6 と v2026.4、macOS arm64）：YAML front matter（Quarto / MDV）を読み飛ばし、`title:` をタイトル候補にし、フェンス内（MDV の ` ```chart` / ` ```stat` を含む）は見出し等に数えず、`:::` コンテナの開始・終了を数えます。Editor の `documentToQuarto` 書き出しも入力として検証しています。
+
+範囲の制限: 行ベースの部分集合の検査であり、CommonMark / MDV の完全なレンダラではありません。インライン装飾の除去は近似で、JS モデルの単語数統計とは一致しません。
 
 ## PWA とデータ
 
@@ -128,7 +146,7 @@ UI 側の `app.js` は contenteditable の HTML を Markdown へ変換し、こ�
 
 ## 制約
 
-- **Goose コンパイラ未接続** — 本実装はブラウザで動くプロトタイプです。Goose 言語の実行・型検査は行いません。
+- **ブラウザ内で Goose は実行しません** — エディタ本体は静的プロトタイプです。Goose は書き出し後のオフライン検査（mdcheck）で使います。
 - **端末内保存のみ** — 同期・共同編集・クラウド保存は対象外です。ブラウザのデータ消去で内容も消えます。
 - **localStorage の容量** — 巨大な文書や画像の埋め込みには向きません。必要な内容はこまめに書き出してください。
 - **Rich 編集の変換範囲** — contenteditable の HTML は見出し・段落・リスト・引用・コード・水平線・基本インラインのみ Markdown 化します。表や任意 HTML は保持しません。

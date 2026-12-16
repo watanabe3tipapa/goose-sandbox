@@ -84,6 +84,7 @@ macOS の launchd ジョブを 4 つの配置レーンとベンダーで読み�
 - LP: [https://watanabe3tipapa.github.io/goose-sandbox/GooseEditor/](https://watanabe3tipapa.github.io/goose-sandbox/GooseEditor/)
 - Editor: [https://watanabe3tipapa.github.io/goose-sandbox/GooseEditor/editor/](https://watanabe3tipapa.github.io/goose-sandbox/GooseEditor/editor/)
 - モデル: `editor/lib/model.js`（パース / シリアライズ / エクスポート、20 テスト）
+- Goose mdcheck: 書き出し（Markdown / Quarto / MDV）を検査するオフライン Goose ツール（`tools/mdcheck.goose`）
 - 保存: `localStorage` のみ。Service Worker はアプリシェルのみをキャッシュ
 
 ### Gander
@@ -165,6 +166,7 @@ goose-sandbox/
 │   │   ├── lib/                  # Markdown モデルとテスト
 │   │   ├── manifest.json
 │   │   └── sw.js
+│   ├── tools/                    # Goose 製オフライン検査 mdcheck
 │   └── README.md
 ├── Gander/                       # プロジェクト 07
 │   ├── index.html                # プロジェクト LP
