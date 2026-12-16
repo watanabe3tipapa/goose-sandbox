@@ -162,6 +162,7 @@ scripts/verify.sh PipelineViz/out/metrics.json
 - [x] Goose ソースを `main` へ同梱し、LP「Goose で作ったもの」に陳列する（`main` の `30f9d3a`）
 - [x] Google Colab 用ノートブックを `main` に追加する（`main` の `ee512ea`、Colab ランタイムでの実行は未確認）
 - [x] Colab VM の中身を点検する付録セルをノートブックに追加する（`main` の `9300a5b`、秘密情報を含みそうな環境変数はマスク）
+- [x] ノードエージェント試作を「できるがやってはいけない」枠組みで紹介し、Colab と自分の Docker / OrbStack VM の試し方を分ける（`main` の `91559ba` / `18e0052`、Docker amd64 エミュレーション経由は未検証）
 
 ## ドキュメント
 
