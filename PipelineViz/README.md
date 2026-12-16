@@ -4,7 +4,7 @@
 
 Pipeline Viz は、**Goose によるデータ処理工程の「見える化」**を主題に、実行時メトリクスと **oh-my-mermaid** の Perspective 構造を接合し、データ処理パイプラインの「流れ」と「健康状態」を一枚のダッシュボードで可視化する試作プロジェクトです。静的なアーキテクチャ図を、実行状態を反映するライブ・ビューに変えることを目指しています。
 
-> **既定のパイプライン `goose-etl` は REAL MODE です。** Goose が生成した `viewer/data/goose-metrics.json` を表示し、スナップショットの `source: "goose"` を確認して REAL MODE バッジを出します。`etl-main` / `etl-reporting` はサンプル JSON のデモモードです。Goose の生成コードとビルド手順は `goose` ブランチにあります。
+> **既定のパイプライン `goose-etl` は REAL MODE です。** 同梱の `src/`（Goose 実装）を Goose v2026.4 で実行して生成した `viewer/data/goose-metrics.json` を表示し、スナップショットの `source: "goose"` を確認して REAL MODE バッジを出します。`etl-main` / `etl-reporting` はサンプル JSON のデモモードです。生成コードと再生成手順はこのブランチに同梱しています（`scripts/build.sh`）。ただし公開サイトで Goose がライブ実行されるわけではありません。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../LICENSE)
 [![Version](https://img.shields.io/badge/version-v0.1.0-blue.svg)](https://github.com/watanabe3tipapa/goose-sandbox)
@@ -104,6 +104,38 @@ python3 -m http.server 8000
 
 ```sh
 node --test PipelineViz/viewer/lib/data-source.test.js
+```
+
+### Goose で再生成する（使い方の流れ）
+
+Goose が担うのはメトリクスの生成までです。ブラウザは Goose を実行しません。
+
+```text
+CSV（src/sample.csv または自分の CSV）
+  │  goose run PipelineViz/src/main.goose -- --in <入力> --out <出力>
+  ▼
+Goose ETL（pipeline.goose: Extract → Transform〈検証・隔離〉→ Load、measure() で計測）
+  │  metrics.goose: StepMetrics / PipelineSnapshot を JSON 化（source: "goose"）
+  ▼
+metrics.json ── scripts/verify.sh で検証 ──▶ viewer/data/goose-metrics.json
+  │  meta.yaml の goose-etl がこのファイルを指す
+  ▼
+ダッシュボード（source を検証して REAL MODE 表示）
+```
+
+1. 入力は `id,name,amount` 形式の CSV です。Transform は「3 フィールド／`amount` が数値／負でないか」を検査し、失敗行を隔離ノードと `errors[]` に回します。
+2. 実行は `scripts/build.sh` 経由です（実体は `goose run ... -- --in ... --out ...`）。Goose コンパイラが `PATH` にない場合は `GOOSE=/path/to/goose` を指定します。
+3. 再生成すると件数・隔離・エラーは再現しますが、`timestamp` と `elapsed_ms` だけ変わります。
+
+```sh
+# 既定の出力先（PipelineViz/out/metrics.json）へ生成・検証
+GOOSE=/path/to/goose scripts/build.sh
+
+# ダッシュボードが読むスナップショットを更新
+GOOSE=/path/to/goose scripts/build.sh PipelineViz/viewer/data/goose-metrics.json
+
+# 自分の CSV を入力にする場合（第2引数）
+GOOSE=/path/to/goose scripts/build.sh PipelineViz/viewer/data/goose-metrics.json /path/to/input.csv
 ```
 
 ### 自分のデータに差し替える
@@ -268,12 +300,18 @@ goose-sandbox/
 │   │       ├── goose-metrics-prev.json # 同・Diff 用
 │   │       ├── etl-reporting.json      # 日次レポートの現在スナップショット
 │   │       └── etl-reporting-prev.json # 同・Diff 用
+│   ├── src/                      # Goose ETL 実装（このブランチで再生成可能）
+│   │   ├── main.goose            # エントリーポイント
+│   │   ├── pipeline.goose        # Extract → Transform → Load と隔離
+│   │   ├── metrics.goose         # StepMetrics / PipelineSnapshot / JSON 出力
+│   │   └── sample.csv            # 検証用入力（正常5件・隔離3件）
 │   ├── .omm/
 │   │   ├── config.yaml           # Perspective 一覧
 │   │   └── data-pipeline/
 │   │       ├── meta.yaml         # live_metrics_url / pipelines / status_map / prev_diagram
 │   │       └── diagram.mmd       # Mermaid 定義サンプル
 │   └── README.md                 # このファイル
+├── scripts/                      # Goose ビルド・スナップショット検証
 ├── .github/workflows/pages.yml   # GitHub Pages デプロイ
 ├── .nojekyll                     # ブランチ公開時の Jekyll 処理を無効化
 ├── LICENSE                       # MIT
@@ -329,16 +367,16 @@ AI コーディングツール内で `/omm-scan` を実行すると、コード�
 |---|---|---|
 | ダッシュボード UI / 4 Perspective | 実装済み（REAL + デモ） | 対象外 |
 | サンプル JSON / クライアント側シミュレーション | 実装済み | 対象外 |
-| Goose ETL / `StepMetrics` / `PipelineSnapshot` | 生成物を同梱 | 実装済み |
-| `metrics.json` の生成 | 検証済みスナップショットを同梱 | Goose v2026.4 で検証済み |
+| Goose ETL / `StepMetrics` / `PipelineSnapshot` | 実装済み（同梱） | 実装済み |
+| `metrics.json` の生成 | 検証済み（`scripts/build.sh` で再生成可） | Goose v2026.4 で検証済み |
 | ダッシュボードの REAL MODE 表示 | 実装済み（静的スナップショット） | 対象外 |
 | oh-my-mermaid CLI 連携 | 手書き `.omm/` | 調査のみ（CLI 未導入） |
 
-`goose` ブランチの詳細（ビルド手順・スキーマ検証・マージ条件）は、そのブランチの `PipelineViz/README.md` に記載しています。`main` の REAL MODE は Goose が生成した JSON を同梱して表示するもので、ライブ接続ではありません。スナップショットを更新するには `goose` ブランチで再生成し、`viewer/data/goose-metrics.json` と `goose-metrics-prev.json` を差し替えます。
+Goose ソース（`src/main.goose` / `pipeline.goose` / `metrics.goose`）と検証スクリプト（`scripts/build.sh` / `verify.sh`）はこのブランチに同梱しています。`main` の REAL MODE はそのソースで生成した JSON の静的スナップショットで、ライブ接続ではありません。スナップショットを更新するには Goose コンパイラを用意し、`GOOSE=/path/to/goose scripts/build.sh PipelineViz/viewer/data/goose-metrics.json` で再生成・検証してから差し替えます（`goose-metrics-prev.json` は Diff 用の前回スナップショットとして別途用意します）。
 
 ## 現在の制限
 
-- メトリクスはサンプルデータ、クライアント側シミュレーション、および Goose が生成した静的スナップショットであり、Goose ランタイムとのライブ接続は未実装
+- メトリクスはサンプルデータ、クライアント側シミュレーション、および同梱 Goose ソースで生成した静的スナップショットであり、公開サイトから Goose ランタイムへのライブ接続は未実装（再生成はローカル実行）
 - バックエンド、SSE、WebSocket は未実装（静的 JSON のポーリングとクライアント側シミュレーションのみ）
 - スキーマ検証は構造と整合性の最小チェックであり、業務固有のルールは未実装
 - ファイルポーリングはブラウザからの `fetch` に依存するため、`file://` では動作しない

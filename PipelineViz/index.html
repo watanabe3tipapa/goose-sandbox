@@ -328,10 +328,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   <div class="hero">
     <h1 class="hero-title">Pipeline Viz</h1>
     <p class="hero-subtitle">
-      データ処理工程を、<strong>生きた設計図</strong>に。Goose が出力する実行時メトリクスと oh-my-mermaid の Perspective 構造を接合し、パイプラインの流れ・健康状態・ボトルネックを一枚で把握するダッシュボード試作です。
+      データ処理工程を、<strong>生きた設計図</strong>に。同梱の Goose 実装が出力したメトリクスと oh-my-mermaid の Perspective 構造を接合し、パイプラインの流れ・健康状態・ボトルネックを一枚で把握するダッシュボード試作です。
     </p>
     <div class="hero-cta">
       <a class="btn" href="viewer/">ダッシュボードを開く</a>
+      <a class="btn btn-ghost" href="#goose-implementation">Goose 実装を見る</a>
       <a class="btn btn-ghost" href="pipeline_viz_proposal.html">提案資料</a>
       <a class="btn btn-ghost" href="goose_language_guide.html">Goose 解説</a>
     </div>
@@ -340,6 +341,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   <nav class="lp-nav" aria-label="ページ内ナビゲーション">
     <a href="#purpose">目的</a>
     <a href="#preview">ダッシュボード</a>
+    <a href="#goose-implementation">Goose 実装</a>
     <a href="#features">機能</a>
     <a href="#perspectives">Perspective</a>
     <a href="#usage">使い方</a>
@@ -355,7 +357,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
         データ処理パイプラインは、ステップが増えるほど「いま何が起きているか」を把握するコストが急増します。ログを追い、メトリクスを突き合わせ、どのステップが遅いのか、どこでレコードが落ちているのかを推測する。Pipeline Viz は、その確認作業を図の上に引き寄せます。
       </p>
       <p class="intro">
-        Goose の低オーバーヘッドな計測と、oh-my-mermaid の構造化されたダイアグラムを組み合わせ、<strong>「構造」と「状態」を同じ枠組みで管理する</strong>のが本試作の狙いです。図は静的なドキュメントではなく、実行時メトリクスを反映するライブ・ビューになります。
+        Goose の低オーバーヘッドな計測と、oh-my-mermaid の構造化されたダイアグラムを組み合わせ、<strong>「構造」と「状態」を同じ枠組みで管理する</strong>のが本試作の狙いです。図は静的なドキュメントではなく、Goose 実装で生成したメトリクス・スナップショットを反映するビューとして公開しています。
       </p>
 
       <div class="cards">
@@ -374,7 +376,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
         <article class="card">
           <span class="card-label">how</span>
           <h3>計測・蓄積・可視化をまっすぐに</h3>
-          <p>Goose が <code>metrics.json</code> を出力し、<code>.omm/</code> ストアを介してビューアが読み込みます。静的ファイルだけで動作します。</p>
+          <p>同梱の Goose 実装が <code>metrics.json</code> を生成し、<code>.omm/</code> の設定を介してビューアが読み込みます。スナップショットは静的ファイルとして配布され、再生成はローカルで実行します。</p>
           <div class="tags"><span class="tag">Goose</span><span class="tag">.omm/</span><span class="tag">static</span></div>
         </article>
       </div>
@@ -402,7 +404,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 
     <section id="preview" aria-labelledby="preview-heading">
       <h2 id="preview-heading">ダッシュボード</h2>
-      <p class="intro">ブラウザで開くと、サンプルメトリクスの読み込みとライブ更新が始まります。ノードのクリック、Diff、アラート、Perspective の切り替えを試せます。</p>
+      <p class="intro">ブラウザで開くと、既定の <code>goose-etl</code> は Goose 生成スナップショット（REAL MODE）を読み込みます。下のイメージは ETL 本流サンプル（DEMO MODE）の数値です。ノードのクリック、Diff、アラート、Perspective の切り替えを試せます。</p>
       <div class="preview" aria-label="ダッシュボードのイメージ">
         <div class="preview-bar">
           <span class="preview-brand">Pipeline Viz</span>
@@ -445,6 +447,111 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
           <span class="status external">External</span>
         </div>
       </div>
+    </section>
+
+    <section id="goose-implementation" aria-labelledby="goose-implementation-heading">
+      <h2 id="goose-implementation-heading">Goose で作ったもの</h2>
+      <p class="intro">
+        ダッシュボードの既定パイプライン <code>goose-etl</code> は、同梱の Goose 実装
+        <code>src/</code> を Goose v2026.4 で実行して生成したスナップショットです。
+        生成元コード、入力、生成結果をここに陳列します。公開サイト自体は静的配信で、
+        Goose プロセスをライブ実行するわけではありません。再生成すると件数・隔離・エラーは
+        再現し、<code>timestamp</code> と処理時間だけが変わります。
+      </p>
+
+      <h3 style="margin-top:22px;">どんなふうに Goose を用いるのか — 入力から表示まで</h3>
+      <pre><code>CSV ──goose run──▶ Goose ETL（済むのは生成まで）
+                       src/pipeline.goose: Extract → Transform（検証・隔離）→ Load
+                       src/metrics.goose:  StepMetrics を JSON 化（source: "goose"）
+                            │  scripts/verify.sh でスキーマ検証
+                            ▼
+                    viewer/data/goose-metrics.json ──fetch──▶ ダッシュボード（REAL MODE）</code></pre>
+      <ol class="steps">
+        <li>
+          <h3>1. CSV を入力する</h3>
+          <p><a href="src/sample.csv"><code>src/sample.csv</code></a> は <code>id,name,amount</code> の 8 行です。自分のデータに替える場合は同形式の CSV を用意し、<code>scripts/build.sh</code> の第 2 引数に渡します。</p>
+        </li>
+        <li>
+          <h3>2. Goose プログラムを実行する</h3>
+          <p>実体は <code>goose run src/main.goose -- --in &lt;入力&gt; --out &lt;出力&gt;</code> です。通常は <a href="../scripts/build.sh"><code>scripts/build.sh</code></a> 経由で、実行と検証を一括で行います。</p>
+        </li>
+        <li>
+          <h3>3. パイプラインの中で処理し、測る</h3>
+          <p>Extract で行数を数え、Transform で「3 フィールドあるか／<code>amount</code> が数値か／負でないか」を検査します。失敗した行は本体に混ぜず、隔離ノード <code>@error-handler</code> と <code>errors[]</code> に回します。Load は有効行だけを合計します。各ステップは <code>measure()</code> で包み、入力・出力件数と <code>clock_ns()</code> による処理時間を記録します。</p>
+        </li>
+        <li>
+          <h3>4. メトリクスだけを JSON で出す</h3>
+          <p><a href="src/metrics.goose"><code>src/metrics.goose</code></a> が <code>StepMetrics</code> / <code>PipelineSnapshot</code> を JSON 化します。<code>source: "goose"</code> を付け、生成時刻は epoch ナノ秒から ISO 8601 UTC へ変換します。CSV の中身自体は出力しません。</p>
+        </li>
+        <li>
+          <h3>5. 検証して表示に回す</h3>
+          <p><a href="../scripts/verify.sh"><code>scripts/verify.sh</code></a> でスキーマを検証し、<a href="viewer/data/goose-metrics.json"><code>viewer/data/goose-metrics.json</code></a> に置きます。<code>meta.yaml</code> の既定パイプライン <code>goose-etl</code> がそれを指し、ビューアは <code>source</code> を検証して REAL MODE バッジを出します。</p>
+        </li>
+        <li>
+          <h3>6. Goose が担うのは生成まで</h3>
+          <p>ブラウザは Goose を実行しません。表示は静的 JSON の読み取りとポーリングです。更新したいときはローカルで再生成し、JSON を差し替えて公開します。この境界が、本試作における Goose の役割です。</p>
+        </li>
+      </ol>
+
+      <h3 style="margin-top:22px;">使っている Goose の機能</h3>
+      <div class="table-wrap">
+      <table>
+        <tr><th>Goose の機能</th><th>このコードでの使い方</th></tr>
+        <tr><td><code>csv::each_record</code> とコールバック</td><td>CSV の各行を受け取る Extract / Transform の読み取り</td></tr>
+        <tr><td>コンパイル時ブロック <code>F()</code></td><td><code>measure()</code> がステップ本体を包み、件数と時間をインラインで測る</td></tr>
+        <tr><td><code>clock_ns()</code> / <code>time_ns()</code></td><td>ステップの <code>elapsed_ms</code> とスナップショット生成時刻の取得</td></tr>
+        <tr><td><code>struct</code> / <code>enum</code> / <code>varint</code></td><td><code>StepMetrics</code> / <code>PipelineSnapshot</code> / <code>Status</code> の定義</td></tr>
+        <tr><td><code>json::format_*</code></td><td>メトリクス専用の JSON エミッタ（<code>emit_snapshot</code>）</td></tr>
+        <tr><td>標準ライブラリのファイル入出力</td><td><code>main.goose</code> が引数とファイル読み書きを行う CLI 入口</td></tr>
+      </table>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <span class="card-label">etl</span>
+          <h3><a href="src/pipeline.goose">pipeline.goose</a></h3>
+          <p>Extract → Transform → Load を実行し、各ステップの入出力件数と処理時間を <code>measure()</code> で測ります。スキーマ検証に失敗したレコードは隔離ノードへ回します。</p>
+          <div class="tags"><span class="tag">Extract</span><span class="tag">Transform</span><span class="tag">Load</span></div>
+        </article>
+        <article class="card">
+          <span class="card-label">model</span>
+          <h3><a href="src/metrics.goose">metrics.goose</a></h3>
+          <p><code>StepMetrics</code> / <code>PipelineSnapshot</code> の定義と JSON 出力。ビューアが検証するスキーマに合わせて出力します。</p>
+          <div class="tags"><span class="tag">StepMetrics</span><span class="tag">JSON</span></div>
+        </article>
+        <article class="card">
+          <span class="card-label">run</span>
+          <h3><a href="src/main.goose">main.goose</a> / <a href="src/sample.csv">sample.csv</a></h3>
+          <p><code>--in</code> / <code>--out</code> を受けるエントリーポイントと、正常 5 件・隔離 3 件を含む検証用 CSV です。</p>
+          <div class="tags"><span class="tag">CLI</span><span class="tag">CSV</span></div>
+        </article>
+      </div>
+
+      <h3 style="margin-top:22px;">生成結果（<a href="viewer/data/goose-metrics.json">goose-metrics.json</a>）</h3>
+      <pre><code>timestamp   2026-11-26T01:12:33Z   pipeline: etl-main   source: goose
+Extract    8 -&gt; 8    Healthy
+Transform  8 -&gt; 5    Healthy   （3 件を隔離）
+Load       5 -&gt; 5    Healthy   loaded total amount = 568.5
+@error-handler  3 件  External  schema validation
+errors: row has fewer than three fields ×1 / amount is not a number ×1 / amount is negative ×1</code></pre>
+
+      <h3 style="margin-top:22px;">計測の核（pipeline.goose より抜粋）</h3>
+      <pre><code>fn measure&lt;F&gt;(step_id: u8[:], label: u8[:], input_count: i64) -&gt; metrics::StepMetrics {
+  let t0 = clock_ns();
+  let out_count = F();
+  let elapsed = (clock_ns() - t0) as f64 / 1000000.0;
+  return metrics::StepMetrics { step_id, label, records_in: input_count,
+    records_out: out_count, elapsed_ms: elapsed, status: Healthy, message: "" };
+}</code></pre>
+
+      <h3 style="margin-top:22px;">再生成する</h3>
+      <pre><code>GOOSE=/path/to/goose scripts/build.sh PipelineViz/viewer/data/goose-metrics.json
+# Goose コンパイラが PATH にある場合は GOOSE=/path/to/goose を省略できます</code></pre>
+      <p class="intro">
+        <a href="viewer/?pipeline=goose-etl">REAL MODE でダッシュボードを開く</a> /
+        <a href="../scripts/build.sh">scripts/build.sh</a> /
+        <a href="../scripts/verify.sh">scripts/verify.sh</a>
+      </p>
     </section>
 
     <section id="features" aria-labelledby="features-heading">
@@ -546,13 +653,20 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 # http://localhost:8000/PipelineViz/viewer/</code></pre>
         </li>
         <li>
+          <h3>Goose でメトリクスを再生成する</h3>
+          <p>同梱実装 <a href="src/main.goose"><code>src/main.goose</code></a> を Goose で実行し、<a href="../scripts/verify.sh"><code>scripts/verify.sh</code></a> でスキーマ検証します。既定出力は <code>PipelineViz/out/metrics.json</code> です。</p>
+          <pre><code>GOOSE=/path/to/goose scripts/build.sh
+# ダッシュボード表示用スナップショットを更新する場合:
+GOOSE=/path/to/goose scripts/build.sh PipelineViz/viewer/data/goose-metrics.json</code></pre>
+        </li>
+        <li>
           <h3>サンプルデータを自分のパイプラインに差し替える</h3>
           <p><code>.omm/data-pipeline/meta.yaml</code> の <code>pipelines[]</code> にメトリクス URL を追加し、<code>viewer/data/</code> の JSON を編集します。複数パイプラインはサイドバーのセレクタで切り替えられます。取得に失敗した場合は、HTML 内の埋め込みサンプルで動作します。</p>
           <pre><code>pipelines:
-  - id: etl-main
-    label: ETL 本流
-    metrics_url: ../../viewer/data/metrics.json
-    prev_url: ../../viewer/data/metrics-prev.json</code></pre>
+  - id: goose-etl
+    label: Goose ETL（REAL）
+    metrics_url: ../../viewer/data/goose-metrics.json
+    prev_url: ../../viewer/data/goose-metrics-prev.json</code></pre>
         </li>
         <li>
           <h3>GitHub Pages に配置する</h3>
@@ -574,8 +688,15 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 │   │   └── data/
 │   │       ├── metrics.json      # ETL 本流の現在スナップショット
 │   │       ├── metrics-prev.json # 同・Diff 用
+│   │       ├── goose-metrics.json      # Goose 生成スナップショット（REAL MODE）
+│   │       ├── goose-metrics-prev.json # 同・Diff 用
 │   │       ├── etl-reporting.json      # 日次レポート
 │   │       └── etl-reporting-prev.json # 同・Diff 用
+│   ├── src/                      # Goose ETL 実装（生成元）
+│   │   ├── main.goose            # エントリーポイント
+│   │   ├── pipeline.goose        # Extract → Transform → Load と隔離
+│   │   ├── metrics.goose         # StepMetrics / PipelineSnapshot / JSON 出力
+│   │   └── sample.csv            # 検証用入力（正常5件・隔離3件）
 │   ├── assets/
 │   │   └── brutalist-doc.css     # ドキュメント共通スタイル
 │   ├── .omm/
@@ -587,6 +708,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 │   ├── goose_language_guide.html # Goose 言語ガイド
 │   └── README.md                 # プロジェクト README
 ├── index.html                    # Sandbox ホーム
+├── scripts/                      # Goose ビルド・スナップショット検証
 ├── README.md                     # Sandbox 全体の README
 ├── .github/workflows/pages.yml   # GitHub Pages デプロイ
 ├── LICENSE                       # MIT
@@ -596,7 +718,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
     <section id="limits" aria-labelledby="limits-heading">
       <h2 id="limits-heading">現在の制限</h2>
       <ul class="intro">
-        <li>メトリクスはサンプル JSON とブラウザ内シミュレーションで、実際の Goose プロセスとは接続していません。</li>
+        <li>既定の <code>goose-etl</code> は同梱 Goose 実装で生成した静的スナップショットを表示します。公開サイトから Goose プロセスへライブ接続はしておらず、再生成はローカル実行が必要です。他のパイプラインはサンプル JSON とブラウザ内シミュレーションです。</li>
         <li>ライブ更新はポーリング方式です。SSE / WebSocket による配信は今後の実装対象です。</li>
         <li>Mermaid の描画は独自の HTML / SVG 表現で、Mermaid ランタイムは読み込んでいません。ソース出力のみ対応しています。</li>
         <li>大規模ダイアグラムの仮想化や、複数パイプラインの同時監視は未対応です。</li>
@@ -607,8 +729,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 
     <div class="cta">
       <h3>処理の流れを、確かめる。</h3>
-      <p>サンプルデータとライブシミュレーションで、パイプラインの状態可視化をすぐに試せます。</p>
+      <p>Goose 生成スナップショット（REAL MODE）と、サンプルデータのライブシミュレーションの両方を試せます。</p>
       <a class="btn" href="viewer/">ダッシュボードを開く</a>
+      <a class="btn btn-ghost" href="#goose-implementation">Goose 実装を見る</a>
       <a class="btn btn-ghost" href="pipeline_viz_proposal.html">提案資料を読む</a>
     </div>
 

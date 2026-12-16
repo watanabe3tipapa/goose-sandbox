@@ -11,10 +11,10 @@ Goose をはじめとする実験プロジェクトを、プロジェクトご�
 
 | ブランチ | 役割 | GitHub Pages |
 |---|---|---|
-| `main` | 静的サイト・ダッシュボードの公開用。Goose が生成したスナップショットを同梱 | 公開する |
+| `main` | 静的サイト・ダッシュボードの公開用。Goose 実装（`PipelineViz/src/`）と生成スナップショットを同梱 | 公開する |
 | `goose` | Goose 実装・メトリクス生成・データフロー検証の開発用。ダッシュボードは含みません | 公開しない |
 
-`goose` ブランチで生成・検証した `metrics.json` を `main` の `PipelineViz/viewer/data/goose-metrics.json` に取り込み、ダッシュボードの REAL MODE で表示します。ただし同梱物は静的スナップショットで、公開サイトから Goose ランタイムへ接続するわけではありません。
+Goose ソースは `main` にも同梱し、`scripts/build.sh` でローカルに再生成・検証できます。ダッシュボードの REAL MODE は、そのソースで生成した `PipelineViz/viewer/data/goose-metrics.json` の静的スナップショットを表示します。GitHub Pages 上で Goose ランタイムがライブ実行されるわけではありません。
 
 ---
 
@@ -34,7 +34,7 @@ Goose をはじめとする実験プロジェクトを、プロジェクトご�
 
 Goose の実行時メトリクスと oh-my-mermaid の Perspective 構造を接合し、データ処理パイプラインの「流れ」と「健康状態」を可視化する静的プロトタイプです。
 
-> **既定の `goose-etl` は REAL MODE、`etl-main` / `etl-reporting` はデモモードです。** REAL MODE が表示するのは `goose` ブランチで Goose v2026.4 を実行して生成した `viewer/data/goose-metrics.json` です。静的スナップショットであり、公開サイトから Goose ランタイムへライブ接続しているわけではありません。
+> **既定の `goose-etl` は REAL MODE、`etl-main` / `etl-reporting` はデモモードです。** REAL MODE が表示するのは、同梱の `PipelineViz/src/` を Goose v2026.4 で実行して生成した `viewer/data/goose-metrics.json` です。ソースはこのブランチから再生成できますが、公開サイトから Goose ランタイムへライブ接続しているわけではありません。
 
 - LP: [https://watanabe3tipapa.github.io/goose-sandbox/PipelineViz/](https://watanabe3tipapa.github.io/goose-sandbox/PipelineViz/)
 - Dashboard: [https://watanabe3tipapa.github.io/goose-sandbox/PipelineViz/viewer/](https://watanabe3tipapa.github.io/goose-sandbox/PipelineViz/viewer/)
@@ -104,14 +104,14 @@ macOS の launchd ジョブを 4 つの配置レーンとベンダーで読み�
 |---|---|---|---|
 | ダッシュボード UI | 実装済み | 対象外 | `main` で管理 |
 | サンプル JSON / クライアント側シミュレーション | 実装済み | 対象外 | `viewer/data/*.json` |
-| Goose ETL（Extract → Transform → Load） | 生成物を同梱 | 実装済み | `PipelineViz/src/` |
-| `StepMetrics` / `PipelineSnapshot` | 生成物を同梱 | 実装済み | `PipelineViz/src/metrics.goose` |
-| `metrics.json` の生成 | 検証済みスナップショットを同梱 | 検証済み | Goose v2026.4 で実行 |
+| Goose ETL（Extract → Transform → Load） | 実装済み（同梱） | 実装済み | `PipelineViz/src/` |
+| `StepMetrics` / `PipelineSnapshot` | 実装済み（同梱） | 実装済み | `PipelineViz/src/metrics.goose` |
+| `metrics.json` の生成 | 検証済み（`scripts/build.sh` で再生成可） | 検証済み | Goose v2026.4 で実行 |
 | スキーマ検証 | 実装済み（閲覧時） | 実装済み（生成後） | `data-source.js` / `verify.sh` |
 | ダッシュボードの REAL MODE 表示 | 実装済み（静的スナップショット） | 対象外 | `source: "goose"` で判定 |
 | oh-my-mermaid CLI 連携 | 手書き `.omm/` | 調査のみ | CLI 未導入 |
 
-「実装済み」はコードが存在することを、「検証済み」は実際に実行して確認したことを指します。`main` の REAL MODE は Goose が生成した JSON を同梱して表示するもので、ライブ接続ではありません。スナップショットを更新するには `goose` ブランチで再生成し、`viewer/data/goose-metrics.json` を差し替えます。
+「実装済み」はコードが存在することを、「検証済み」は実際に実行して確認したことを指します。`main` の REAL MODE は同梱ソースで生成した JSON の静的スナップショットで、ライブ接続ではありません。スナップショットを更新するには、Goose コンパイラを用意して `scripts/build.sh PipelineViz/viewer/data/goose-metrics.json` を実行し、結果を検証したうえで差し替えます。
 
 ## リポジトリ構成
 
@@ -123,6 +123,7 @@ goose-sandbox/
 │   ├── index.html                # プロジェクト LP
 │   ├── viewer/                   # ダッシュボード
 │   │   └── data/                 # サンプル JSON と Goose 生成スナップショット
+│   ├── src/                      # Goose ETL 実装（main/pipeline/metrics.goose）
 │   ├── assets/                   # ドキュメント共通スタイル
 │   ├── .omm/                     # oh-my-mermaid の Perspective 定義
 │   ├── goose_language_guide.html
@@ -171,6 +172,7 @@ goose-sandbox/
 │   ├── data/                     # 展示・仕組み・Lab サンプル・言語特色
 │   ├── lib/                      # 検索・判定・データスタックモデルとテスト
 │   └── README.md
+├── scripts/                      # Goose ビルド・スナップショット検証
 ├── .github/
 │   └── workflows/
 │       └── pages.yml             # GitHub Pages デプロイ
