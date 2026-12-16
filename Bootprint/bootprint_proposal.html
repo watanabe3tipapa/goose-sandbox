@@ -506,7 +506,7 @@ footer.doc a { color: var(--muted); }
     <div>
       <span class="badge">Project 04 · macOS · read only</span>
       <h1>Boot<br><span>print</span></h1>
-      <p class="subtitle">起動のたびに、何が動き出すのか。macOS の <strong>launchd ジョブ</strong>を、 ドメイン・ベンダー・トリガー・署名の関係として一枚の地図に描く試作提案です。</p>
+      <p class="subtitle">起動のたびに、何が動き出すのか。macOS の <strong>launchd ジョブ</strong>を、ドメイン・ベンダー・トリガー・署名の関係として一枚の地図に描く試作提案です。</p>
       <p class="hero-meta">
         <span>2026年11月</span>
         <span>対象: <b>macOS</b></span>
@@ -638,8 +638,8 @@ footer.doc a { color: var(--muted); }
         <span class="section-no">01</span>
         <h2>コンセプトと狙い</h2>
       </div>
-      <p class="lead">macOS では <code>launchd</code> が PID 1 として起動し、システムデーモンとユーザーエージェントを管理します。 アプリを閉じても、再起動しても、あるいは一定間隔で、ジョブは静かに動き続けます。 しかし <code>launchctl list</code> はフラットな一覧で、plist は複数のディレクトリに散らばり、 トリガーと署名は別々の場所にあります。</p>
-      <p>Bootprint は、ジョブの<strong>定義（plist）と実行状態（launchctl）</strong>を収集し、 ドメイン・ベンダー・トリガー・署名の関係として可視化します。 「いま何が動いているか」を扱う Process Sentinel に対して、 <strong>「次に何が動き出すか」</strong>を扱う姉妹プロジェクトです。</p>
+      <p class="lead">macOS では <code>launchd</code> が PID 1 として起動し、システムデーモンとユーザーエージェントを管理します。アプリを閉じても、再起動しても、あるいは一定間隔で、ジョブは静かに動き続けます。しかし <code>launchctl list</code> はフラットな一覧で、plist は複数のディレクトリに散らばり、トリガーと署名は別々の場所にあります。</p>
+      <p>Bootprint は、ジョブの<strong>定義（plist）と実行状態（launchctl）</strong>を収集し、ドメイン・ベンダー・トリガー・署名の関係として可視化します。「いま何が動いているか」を扱う Process Sentinel に対して、<strong>「次に何が動き出すか」</strong>を扱う姉妹プロジェクトです。</p>
 
       <div class="grid-3">
         <article class="card">
@@ -665,7 +665,7 @@ footer.doc a { color: var(--muted); }
         <span class="section-no">02</span>
         <h2>Process Sentinel からの連続性</h2>
       </div>
-      <p>03 の Process Sentinel は「現在のプロセス」を親子ツリーで描きました。 Bootprint は同じ macOS の層を、<strong>起動・永続化</strong>という時間方向へ延長します。 データの持ち方と画面の作法は共通です。</p>
+      <p>03 の Process Sentinel は「現在のプロセス」を親子ツリーで描きました。Bootprint は同じ macOS の層を、<strong>起動・永続化</strong>という時間方向へ延長します。データの持ち方と画面の作法は共通です。</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -694,7 +694,7 @@ footer.doc a { color: var(--muted); }
         </table>
       </div>
       <div class="note">
-        <strong>共通する設計原則:</strong> 生の事実だけを JSON に置き、状態・スコア・差分はブラウザ側で計算する。 これにより、判定ルールを変えてもスナップショットを作り直さずに済みます。</div>
+        <strong>共通する設計原則:</strong> 生の事実だけを JSON に置き、状態・スコア・差分はブラウザ側で計算する。これにより、判定ルールを変えてもスナップショットを作り直さずに済みます。</div>
     </section>
 
     <section>
@@ -702,7 +702,7 @@ footer.doc a { color: var(--muted); }
         <span class="section-no">03</span>
         <h2>全体アーキテクチャ</h2>
       </div>
-      <p>常駐エージェントもデータベースも作りません。macOS 標準の <code>launchctl</code> と <code>plutil</code>、 <code>codesign</code> でスナップショットを採り、静的ファイルとしてブラウザへ渡します。</p>
+      <p>常駐エージェントもデータベースも作りません。macOS 標準の <code>launchctl</code> と <code>plutil</code>、<code>codesign</code> でスナップショットを採り、静的ファイルとしてブラウザへ渡します。</p>
 
       <div class="flow" aria-label="収集から可視化までの流れ">
         <div class="flow-box">
@@ -737,7 +737,7 @@ footer.doc a { color: var(--muted); }
         </table>
       </div>
       <div class="note">
-        <strong>root なしで始める:</strong> この Mac では <code>launchctl print system</code>、<code>gui/$UID</code>、<code>user/$UID</code> を一般ユーザーで読めました。 権限不足で取れない項目は <code>null</code> にし、推測で埋めません。</div>
+        <strong>root なしで始める:</strong> この Mac では <code>launchctl print system</code>、<code>gui/$UID</code>、<code>user/$UID</code> を一般ユーザーで読めました。権限不足で取れない項目は <code>null</code> にし、推測で埋めません。</div>
     </section>
 
     <section>
@@ -745,7 +745,7 @@ footer.doc a { color: var(--muted); }
         <span class="section-no">04</span>
         <h2>データモデル</h2>
       </div>
-      <p>スナップショットは <code>meta</code> と <code>jobs</code> だけの単純な構造です。 <strong>PID ではなく <code>domain:label</code></strong> をキーにします。PID は再起動で変わるため、 同じジョブの再出現を「新規」と誤認しないようにするためです。</p>
+      <p>スナップショットは <code>meta</code> と <code>jobs</code> だけの単純な構造です。<strong>PID ではなく <code>domain:label</code></strong> をキーにします。PID は再起動で変わるため、同じジョブの再出現を「新規」と誤認しないようにするためです。</p>
 
 <pre><code>{
   <span class="a">"meta"</span>: {
@@ -820,7 +820,7 @@ footer.doc a { color: var(--muted); }
         <span class="section-no">05</span>
         <h2>収集方法とプライバシー</h2>
       </div>
-      <p>コレクタは <code>collect_launch_jobs.py</code> 1 本です。Python 3 以外の依存はありません。 plist を定義の正とし、<code>launchctl</code> の実行状態を重ねます。</p>
+      <p>コレクタは <code>collect_launch_jobs.py</code> 1 本です。Python 3 以外の依存はありません。plist を定義の正とし、<code>launchctl</code> の実行状態を重ねます。</p>
 
       <div class="grid-2">
         <article class="card">
@@ -854,7 +854,7 @@ footer.doc a { color: var(--muted); }
       </ul>
 
       <div class="note warn">
-        <strong>マスクの限界:</strong> 引数や環境変数に含む秘密情報を完全に検出する保証はしません。実スナップショットを公開しない運用を前提にし、 コレクタはローカル保存を既定にします。</div>
+        <strong>マスクの限界:</strong> 引数や環境変数に含む秘密情報を完全に検出する保証はしません。実スナップショットを公開しない運用を前提にし、コレクタはローカル保存を既定にします。</div>
     </section>
 
     <section>
@@ -907,7 +907,7 @@ footer.doc a { color: var(--muted); }
           </tbody>
         </table>
       </div>
-      <p class="note">スコアは 0–100 に丸め、Error → Warning の順、スコア降順でアラートに並べます。 最終判断は plist・実行パス・署名・トリガーを並べて行うための補助線です。</p>
+      <p class="note">スコアは 0–100 に丸め、Error → Warning の順、スコア降順でアラートに並べます。最終判断は plist・実行パス・署名・トリガーを並べて行うための補助線です。</p>
     </section>
 
     <section>
@@ -915,7 +915,7 @@ footer.doc a { color: var(--muted); }
         <span class="section-no">07</span>
         <h2>画面構成</h2>
       </div>
-      <p>中心は <strong>Persistence map</strong>。4 つのレーンにジョブカードを並べ、 第三者ジョブをベンダー単位でまとめます。Apple のジョブは初期状態で折りたたみ、 実データ 800 件超でも読める密度にします。</p>
+      <p>中心は <strong>Persistence map</strong>。4 つのレーンにジョブカードを並べ、第三者ジョブをベンダー単位でまとめます。Apple のジョブは初期状態で折りたたみ、実データ 800 件超でも読める密度にします。</p>
 
       <figure class="wire">
         <svg viewBox="0 0 600 340" role="img" aria-label="Bootprint ビューアのワイヤーフレーム。上に KPI、中央に4つのレーン、右にインスペクタとアラート、下に24時間スケジュール。">
@@ -1064,7 +1064,7 @@ footer.doc a { color: var(--muted); }
         <span class="section-no">08</span>
         <h2>デモシナリオ</h2>
       </div>
-      <p>公開デモは 40 件前後の合成ジョブで構成します。実在の macOS ジョブを模しつつ、 危険な組み合わせと差分が一目で分かるようにします。</p>
+      <p>公開デモは 40 件前後の合成ジョブで構成します。実在の macOS ジョブを模しつつ、危険な組み合わせと差分が一目で分かるようにします。</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>ジョブ</th><th>レーン</th><th>状態</th><th>見どころ</th></tr></thead>
@@ -1079,8 +1079,8 @@ footer.doc a { color: var(--muted); }
           </tbody>
         </table>
       </div>
-      <p class="note">レーンは plist の配置場所（System / Library / GUI agent / user agent）を表し、 launchd のドメイン（<code>system</code> / <code>gui/502</code> / <code>user/502</code>）とは別に持ちます。 同じ label でも配置が違えば別ジョブとして扱います。</p>
-      <p class="note">差分は <strong>+2 new / ~3 changed / −1 removed</strong> を初期状態にします。 「新しい常駐が増えた」ことが、フィルタを開かずに分かる構成です。</p>
+      <p class="note">レーンは plist の配置場所（System / Library / GUI agent / user agent）を表し、launchd のドメイン（<code>system</code> / <code>gui/502</code> / <code>user/502</code>）とは別に持ちます。同じ label でも配置が違えば別ジョブとして扱います。</p>
+      <p class="note">差分は <strong>+2 new / ~3 changed / −1 removed</strong> を初期状態にします。「新しい常駐が増えた」ことが、フィルタを開かずに分かる構成です。</p>
     </section>
 
     <section>
@@ -1112,7 +1112,7 @@ footer.doc a { color: var(--muted); }
       </div>
       <div class="note warn">
         <strong>正直な限界:</strong>
-        <code>launchctl</code> の情報は権限や macOS のバージョンで欠けることがあります。 Bootprint は「見つけるための地図」であり、見つけた後の判断を自動化するものではありません。</div>
+        <code>launchctl</code> の情報は権限や macOS のバージョンで欠けることがあります。Bootprint は「見つけるための地図」であり、見つけた後の判断を自動化するものではありません。</div>
     </section>
 
     <section>
@@ -1157,9 +1157,9 @@ footer.doc a { color: var(--muted); }
         <span class="section-no">12</span>
         <h2>まとめ</h2>
       </div>
-      <p>Bootprint は、macOS の起動と常駐を「見えない背景」から「読める地図」へ変える試作です。 Process Sentinel が現在を見るのに対して、Bootprint は<strong>これから動くもの</strong>を見ます。 事実を JSON に分離し、ブラウザで状態と差分を計算する構成を、そのまま小さく始めます。</p>
+      <p>Bootprint は、macOS の起動と常駐を「見えない背景」から「読める地図」へ変える試作です。Process Sentinel が現在を見るのに対して、Bootprint は<strong>これから動くもの</strong>を見ます。事実を JSON に分離し、ブラウザで状態と差分を計算する構成を、そのまま小さく始めます。</p>
       <div class="note">
-        <strong>次の一歩:</strong> まずはコレクタと合成デモを作り、40 件のジョブが意図どおり Error / Warning / External に分かれることを確認します。 その後、ビューアと LP を仕上げて公開します。</div>
+        <strong>次の一歩:</strong> まずはコレクタと合成デモを作り、40 件のジョブが意図どおり Error / Warning / External に分かれることを確認します。その後、ビューアと LP を仕上げて公開します。</div>
     </section>
 
   </main>
