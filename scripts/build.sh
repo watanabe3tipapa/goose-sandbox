@@ -7,9 +7,9 @@
 # Environment:
 #   GOOSE  path to the Goose compiler (default: goose on PATH)
 #
-# The output defaults to PipelineViz/out/metrics.json. On main, pass
-# PipelineViz/viewer/data/metrics.json once the dashboard is wired to the
-# generated snapshot.
+# The output defaults to PipelineViz/out/metrics.json. To refresh the
+# snapshot the dashboard displays, pass
+# PipelineViz/viewer/data/goose-metrics.json as the output path.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

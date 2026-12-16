@@ -17,12 +17,12 @@
 | `StepMetrics` / `PipelineSnapshot` | 実装済み | `PipelineViz/src/metrics.goose` |
 | `metrics.json` の生成 | 検証済み | Goose v2026.4 / macOS arm64 で実行 |
 | スキーマ検証 | 実装済み | `scripts/verify.sh`（Node.js） |
-| ダッシュボードでの表示 | 反映済み | `main` の `viewer/data/goose-metrics.json` を REAL MODE で表示（静的スナップショット） |
+| ダッシュボードでの表示 | 反映済み | `main` の LP「Goose で作ったもの」に生成元と結果を陳列し、`viewer/data/goose-metrics.json` を REAL MODE で表示（静的スナップショット） |
 | oh-my-mermaid CLI 連携 | 未実施 | CLI 未導入。`.omm/` は手書きで維持 |
 
 「検証済み」は、このリポジトリのサンプル CSV に対して `scripts/build.sh` を実行し、`scripts/verify.sh` が成功したことを指します。Goose コンパイラはリポジトリに含めていません。
 
-> このブランチは `viewer/` と `index.html` を持たないため、そのまま `main` にマージすると公開サイトが消えます。実装のマージではなく、生成した `metrics.json` を `main` の `viewer/data/` へ反映する運用にしています。
+> このブランチは `viewer/` と LP を持たないため、そのまま `main` にマージすると公開サイトが消えます。Goose ソース自体は `main`（`30f9d3a`）にも同梱し、LP から生成元・生成結果を陳列しています。今後の変更はこのブランチで開発し、ソースと生成した `metrics.json` を `main` へ反映します。
 
 ## 構成
 
@@ -159,6 +159,7 @@ scripts/verify.sh PipelineViz/out/metrics.json
 - [x] 生成した `metrics.json` がダッシュボードのスキーマと一致する
 - [x] ダッシュボードで「REAL MODE」として表示できる（`main` の `10744e9` で反映）
 - [x] `main` の README 実装状態マトリクスを更新する
+- [x] Goose ソースを `main` へ同梱し、LP「Goose で作ったもの」に陳列する（`main` の `30f9d3a`）
 
 ## ドキュメント
 
