@@ -45,16 +45,7 @@
 
 <section>
   <h2>全体アーキテクチャ</h2>
-  <div class="mermaid-box">graph LR
-    A[データソース] --&gt;| raw | B[Goose パイプライン エンジン]
-    B --&gt;| metrics.json | C[.omm/ ストア]
-    B --&gt;| transformed | D[出力先]
-    C --&gt;| HTTP poll / SSE（将来） | E[oh-my-mermaid ビューア]
-    E --&gt;| @drill-down | F[詳細 Perspective]
-
-    style B fill:#8ef0cf,color:#0b0b0b,stroke:#0b0b0b
-    style E fill:#b8dcff,color:#0b0b0b,stroke:#0b0b0b
-  </div>
+  <div class="mermaid-box">graph LR A[データソース] --&gt;| raw | B[Goose パイプライン エンジン] B --&gt;| metrics.json | C[.omm/ ストア] B --&gt;| transformed | D[出力先] C --&gt;| HTTP poll / SSE（将来） | E[oh-my-mermaid ビューア] E --&gt;| @drill-down | F[詳細 Perspective] style B fill:#8ef0cf,color:#0b0b0b,stroke:#0b0b0b style E fill:#b8dcff,color:#0b0b0b,stroke:#0b0b0b</div>
   <h3>主要コンポーネント</h3>
   <div class="table-wrap">
     <table>
@@ -126,27 +117,7 @@ struct PipelineSnapshot {
   <p>既存の oh-my-mermaid ビューアに、リアルタイムダッシュボードとしての機能を追加します。元の設計思想（Perspective ベース、<code>@</code> リンク、7フィールド構成）を崩さずに拡張します。</p>
 
   <h3>追加 Perspective</h3>
-  <div class="tree">.omm/
-├── config.yaml
-├── overall-architecture/
-│   ├── description.md
-│   ├── diagram.mmd          <span class="comment"># @data-pipeline, @error-handler 等</span>
-│   └── ...
-├── data-pipeline/
-│   ├── description.md
-│   ├── diagram.mmd          <span class="comment"># パイプライン本流（動的更新対象）</span>
-│   ├── context.md
-│   ├── constraint.md
-│   ├── concern.md
-│   ├── todo.md
-│   ├── note.md
-│   └── meta.yaml            <span class="comment"># prev_diagram / live_metrics_url / pipelines</span>
-├── error-handler/
-│   └── ...
-└── performance-metrics/
-    ├── description.md
-    ├── diagram.mmd          <span class="comment"># 時系列ダイアグラム（Goose 生成）</span>
-    └── ...</div>
+  <div class="tree">.omm/ ├── config.yaml ├── overall-architecture/ │ ├── description.md │ ├── diagram.mmd <span class="comment"># @data-pipeline, @error-handler 等</span> │ └── ... ├── data-pipeline/ │ ├── description.md │ ├── diagram.mmd <span class="comment"># パイプライン本流（動的更新対象）</span> │ ├── context.md │ ├── constraint.md │ ├── concern.md │ ├── todo.md │ ├── note.md │ └── meta.yaml <span class="comment"># prev_diagram / live_metrics_url / pipelines</span> ├── error-handler/ │ └── ... └── performance-metrics/ ├── description.md ├── diagram.mmd <span class="comment"># 時系列ダイアグラム（Goose 生成）</span> └── ...</div>
 
   <h3>meta.yaml 拡張</h3>
   <p>既存の <code>prev_diagram</code> 保持機構に加え、ライブメトリクスへの参照を追加します。以下は現行プロトタイプの設定例です（パスは <code>meta.yaml</code> からの相対パス）。</p>
@@ -197,29 +168,7 @@ status_map:
   <p>oh-my-mermaid ビューアのインターフェースに、ダッシュボード特有の情報を追加します。</p>
 
   <h3>画面構成</h3>
-  <div class="mermaid-box">┌─────────────────────────────────────────────────────┐
-│  Pipeline Viz    [更新: 09:15:02]    [Diff] [Alert]  │
-├──────────┬────────────────────────────────────────────┤
-│ Classes  │  ┌────────────────────────────────────┐  │
-│          │  │  ┌─────┐   ┌─────┐   ┌─────┐     │  │
-│ ● data   │  │  │Extract│──│Transform│──│Load │     │  │
-│   pipeline│  │  │ 1.2k │   │ 1.1k │   │ 1.1k│     │  │
-│   error  │  │  │ 46ms │   │ 121ms│   │ 31ms│     │  │
-│   perform│  │  └─────┘   └─────┘   └─────┘     │  │
-│          │  │       ↘ @error-handler            │  │
-│          │  └────────────────────────────────────┘  │
-│          │                                          │
-│          │  Description                             │
-│          │  ETL パイプラインの主要3ステップを示す   │
-│          │                                          │
-│          │  Metrics (auto)                          │
-│          │  • スループット: 5,960 rec/s             │
-│          │  • 隔離率: 4.84%                         │
-│          │  • 遅延ステップ: Transform (121ms)       │
-│          │                                          │
-│          │  Meta                                    │
-│          │  Updated: 2026-10-27 09:15:02            │
-└──────────┴──────────────────────────────────────────┘</div>
+  <div class="mermaid-box">┌─────────────────────────────────────────────────────┐ │ Pipeline Viz [更新: 09:15:02] [Diff] [Alert] │ ├──────────┬────────────────────────────────────────────┤ │ Classes │ ┌────────────────────────────────────┐ │ │ │ │ ┌─────┐ ┌─────┐ ┌─────┐ │ │ │ ● data │ │ │Extract│──│Transform│──│Load │ │ │ │ pipeline│ │ │ 1.2k │ │ 1.1k │ │ 1.1k│ │ │ │ error │ │ │ 46ms │ │ 121ms│ │ 31ms│ │ │ │ perform│ │ └─────┘ └─────┘ └─────┘ │ │ │ │ │ ↘ @error-handler │ │ │ │ └────────────────────────────────────┘ │ │ │ │ │ │ Description │ │ │ ETL パイプラインの主要3ステップを示す │ │ │ │ │ │ Metrics (auto) │ │ │ • スループット: 5,960 rec/s │ │ │ • 隔離率: 4.84% │ │ │ • 遅延ステップ: Transform (121ms) │ │ │ │ │ │ Meta │ │ │ Updated: 2026-10-27 09:15:02 │ └──────────┴──────────────────────────────────────────┘</div>
 
   <h3>状態色の定義</h3>
   <div class="legend">
@@ -235,26 +184,7 @@ status_map:
 
   <h3>目標リポジトリ構成</h3>
   <p>以下は Goose 実装を含む目標構成です。現行プロトタイプは <code>viewer/</code>、<code>.omm/</code>（<code>config.yaml</code> と <code>data-pipeline/{meta.yaml, diagram.mmd}</code>）、サンプル JSON に加え、Goose 実装の <code>src/</code> を含みます。<code>Makefile</code> と各 Perspective の説明 Markdown はまだ実装していません。</p>
-  <div class="tree">PipelineViz/
-├── src/
-│   ├── main.goose              <span class="comment"># エントリーポイント</span>
-│   ├── pipeline.goose          <span class="comment"># ETL ステップ定義</span>
-│   ├── metrics.goose           <span class="comment"># メトリクス収集・JSON出力</span>
-│   └── server.goose            <span class="comment"># 静的ファイル配信 + SSE</span>
-├── .omm/
-│   ├── config.yaml
-│   ├── data-pipeline/
-│   │   ├── description.md
-│   │   ├── diagram.mmd
-│   │   ├── context.md
-│   │   ├── concern.md
-│   │   └── meta.yaml
-│   └── error-handler/
-│       └── ...
-├── viewer/
-│   └── index.html              <span class="comment"># oh-my-mermaid ビューア拡張版</span>
-├── Makefile
-└── README.md</div>
+  <div class="tree">PipelineViz/ ├── src/ │ ├── main.goose <span class="comment"># エントリーポイント</span> │ ├── pipeline.goose <span class="comment"># ETL ステップ定義</span> │ ├── metrics.goose <span class="comment"># メトリクス収集・JSON出力</span> │ └── server.goose <span class="comment"># 静的ファイル配信 + SSE</span> ├── .omm/ │ ├── config.yaml │ ├── data-pipeline/ │ │ ├── description.md │ │ ├── diagram.mmd │ │ ├── context.md │ │ ├── concern.md │ │ └── meta.yaml │ └── error-handler/ │ └── ... ├── viewer/ │ └── index.html <span class="comment"># oh-my-mermaid ビューア拡張版</span> ├── Makefile └── README.md</div>
 
   <h3>実装ロードマップ</h3>
   <ol>
@@ -293,19 +223,7 @@ status_map:
 <section>
   <h2>サンプル Mermaid ダイアグラム</h2>
   <p>Goose が生成するダイアグラムのイメージです。ステップ名に加え、スループットとレイテンシをラベルに埋め込み、状態に応じた色分けを行います。</p>
-  <div class="mermaid-box">graph LR
-    Extract["Extract&lt;br/&gt;1,240 rec&lt;br/&gt;46ms"]:::healthy
-    Transform["Transform&lt;br/&gt;1,180 rec&lt;br/&gt;121ms"]:::warning
-    Load["Load&lt;br/&gt;1,180 rec&lt;br/&gt;31ms"]:::healthy
-    ErrorLog["@error-handler&lt;br/&gt;60 rec&lt;br/&gt;8ms"]:::external
-
-    Extract --&gt; Transform
-    Transform --&gt; Load
-    Transform -.->|"60"| ErrorLog
-
-    classDef healthy fill:#8ef0cf,stroke:#0b0b0b,color:#0b0b0b
-    classDef warning fill:#ffc857,stroke:#0b0b0b,color:#0b0b0b
-    classDef external fill:#b8dcff,stroke:#0b0b0b,color:#0b0b0b</div>
+  <div class="mermaid-box">graph LR Extract["Extract&lt;br/&gt;1,240 rec&lt;br/&gt;46ms"]:::healthy Transform["Transform&lt;br/&gt;1,180 rec&lt;br/&gt;121ms"]:::warning Load["Load&lt;br/&gt;1,180 rec&lt;br/&gt;31ms"]:::healthy ErrorLog["@error-handler&lt;br/&gt;60 rec&lt;br/&gt;8ms"]:::external Extract --&gt; Transform Transform --&gt; Load Transform -.->|"60"| ErrorLog classDef healthy fill:#8ef0cf,stroke:#0b0b0b,color:#0b0b0b classDef warning fill:#ffc857,stroke:#0b0b0b,color:#0b0b0b classDef external fill:#b8dcff,stroke:#0b0b0b,color:#0b0b0b</div>
 </section>
 
 <section>
